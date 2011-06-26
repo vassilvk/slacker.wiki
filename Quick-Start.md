@@ -1,4 +1,4 @@
-To create a __Slacker__ project, run the following command:
+To create a new __Slacker__ project, run the following command:
 
     slacker_new my_project
 
