@@ -1,2 +1,3 @@
-Welcome to the slacker wiki!
-Table of contents
+<h1>Slacker</h1>
+
+* [[Installation]]
