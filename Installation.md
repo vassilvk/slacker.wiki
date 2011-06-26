@@ -1,3 +1,5 @@
+Run the following on the command prompt:
+
     gem install slacker
 
 ## Requirements
