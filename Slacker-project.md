@@ -30,7 +30,7 @@ When `slacker` is executed without command line parameters, it runs all the spec
 * __sql__
 
 The __sql__ folder contains the SQL templates invoked by the specifications.  
-An SQL template is a snippet of Transact-SQL code which performs DML operations and/or performs queries against the target database. A SQL template can optionally accept parameters. 
+A SQL template is a snippet of Transact-SQL code which performs DML operations and/or performs queries against the target database. A SQL template can optionally accept parameters. 
 
 * __data__
 
