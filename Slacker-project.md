@@ -37,3 +37,5 @@ Here you can store data fixtures (seed data), expected resultsets and test matri
 * __lib__/__helpers__ - Optionally contains your Ruby helper methods.  
 When Slacker is invoked, it loads all Ruby modules located in this folder and makes their methods available to your specification.  
 Slacker doesn't auto-load files outside of `lib/helpsers`, however any Ruby class or module located in folder `lib` is available to your examples and helpers and can be loaded using `require'.
+* __debug__ - Contains the SQL scripts generated as a result of a Slacker execution.  
+`debug/passed_examples` and `debug/failed_examples` contain the SQL script for all passedand failed examples. The SQL script of s failed example is your way to debugging issues with your Slacker specifications.
