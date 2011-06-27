@@ -1,4 +1,4 @@
-After Slacker is installed, you can create a new Slacker project by running
+After Slacker is installed, you can create a new project by running:
 
     slacker_new project_name
 
