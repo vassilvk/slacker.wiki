@@ -28,7 +28,9 @@ This folder contains your specifications. A specification is a suite of tests (e
 When `slacker` is executed without command line parameters, it runs all the specifications in this folder and its sub-folders.
 
 * __sql__
+
 The __sql__ folder contains the SQL templates invoked by the specifications.
 
 * __data__
+
 The __data__ folder contains CSV files which are used for the purposes of storing data fixtures (seed data), expected resultsets and test matrices. These files are available to the specifications through a list of Slacker DSL operations.
