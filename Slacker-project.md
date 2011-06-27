@@ -5,7 +5,8 @@ A Slacker project has the following structure:
                |+ spec
                |+ sql
                |+ data
-               |+ lib
+               |- lib
+               |    |+ helpers
                |- debug
                       |+ passed_examples
                       |+ failed_examples
