@@ -12,8 +12,8 @@ This will execute only the examples defined in file `spec/my_spec.rb`.
 
 You can also use wild-cards to filter files by name:
 
-   slacker spec/my_s*.rb
+    slacker spec/my_s*.rb
 
 To run all the specifications located in a specific folder and all its sub-folders use the following wildcard:
 
-   slacker spec/my_special_cases/**
+    slacker spec/my_special_cases/**
