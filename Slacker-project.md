@@ -21,6 +21,7 @@ A Slacker project has the following structure:
 
 A [YAML](http://en.wikipedia.org/wiki/Yaml) file which contains the information about a connection to a database:
 
+    ```yaml
     server: my_server
     database: my_database
     user: my_user
