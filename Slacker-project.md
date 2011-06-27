@@ -34,3 +34,6 @@ If you are getting YAML-related errors after you modify database.yml, make sure 
 A SQL template is a snippet of Transact-SQL code which performs DML operations and/or performs queries against the target database. A SQL template can optionally accept parameters. 
 * __data__ - Contains your CSV data files.  
 Here you can store data fixtures (seed data), expected resultsets and test matrices. These files are available to your specifications through Slacker's DSL methods `csv`, `load_csv` and `touch_csv`.
+* __lib__/__helpers__ - Optionally contains your Ruby helper methods.  
+When Slacker is invoked, it loads all Ruby modules located in this folder and makes their methods available to your specification.
+Slacker does not auto-load files outside of `lib/helpsers`, however any Ruby class or module located in folder `lib` is available to your examples and helpers and can be loaded using `require'.
