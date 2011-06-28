@@ -8,7 +8,7 @@ A specification contains one or more example groups defined using the `describe`
 For example:
 ```ruby
 # Example group
-describe 'my_sproc' do
+describe 'my_nifty_sproc' do
   # First example
   it 'does miracles with numbers' do
     # Example code goes here
