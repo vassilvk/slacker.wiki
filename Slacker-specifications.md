@@ -5,8 +5,7 @@ What follows is a brief introduction to the basics of the RSpec specification DS
 
 An RSpec (Slacker) specification is a Ruby (*.rb) file located in folder `spec` within the project folder.
 
-A specification contains one or more example groups defined using the `describe` method.  
-Each example group contains one or more examples defined using the `it` method.
+A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
 
 For example:
 ```ruby
