@@ -118,7 +118,9 @@ end
 ### <a name="sql">sql</a>
 
 The `sql` method represents a more structured approach to SQL script execution.  
-[[SQL Templates]] stored in folder `sql` appear as methods of the `sql` object.
+The `sql` table of a [[Slacker project]] contains SQL Templates. A SQL template is an ERB (Embedded Ruby) template file which contains a T-SQL script optionally intermixed with Ruby code.
+
+All [[SQL Templates]] stored in folder `sql` appear as methods of the object returned by method `sql`.
 
 For example, if we had the following SQL template stored in file `sql/get_sys_objects.sql.erb`:
 
