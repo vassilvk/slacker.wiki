@@ -26,6 +26,8 @@ end
 
 If you are not familiar with the basic RSpec specification structure, please [read here](http://relishapp.com/rspec/rspec-core/v/2-5/dir/example-groups/basic-structure-describe-it).
 
+## Slacker Execution Workflow
+
 When you execute `slacker`, it launches RSpec, bootstraps it with the Slacker environment and then executes the specifications.  
 
 The Slacker environment is a set of custom RSpec extension modules,  formatters and matchers.  At runtime Slacker connects to the target database, evaluates and executes the Transact SQL templates used in each example and performs expectation matching and reporting.
