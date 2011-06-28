@@ -37,6 +37,7 @@ This ensures that every example starts with a clean slate database. It also mean
 
 ## <a name="slacker_dsl">Slacker DSL</a>
 Slacker DLS is a collection of database-aware and Slacker project specific methods available to your specification code.
+
 * <a href="#query">query</a>
 * <a href="#sql">sql</a>
 * <a href="#csv">csv</a>
