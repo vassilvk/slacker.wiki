@@ -30,7 +30,7 @@ If you are not familiar with the basic RSpec specification structure, please [re
 
 When you execute `slacker`, it launches RSpec, bootstraps it with the Slacker environment and then executes the specifications.  
 
-The Slacker environment delivers <a href="#slacker_dsl">Slacker DSL</a> to your specifications. It also  maintains the connection to the target database as well as the evaluation, execution and logging of your [[SQL Templates]].
+The Slacker environment delivers <a href="#slacker_dsl">Slacker DSL</a> to your specifications. It also  maintains the connection to the target database, the evaluation and execution of your [[SQL Templates]] as well as logging the T-SQL generated for each example.
 
 Each Slacker example is executed in its own T-SQL transaction which is rolled back at the end of the example.  
 This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker - all changes performed by an example are automatically rolled back at the end of the example.
