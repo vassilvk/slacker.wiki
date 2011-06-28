@@ -87,7 +87,7 @@ returns...
   {:id => 7, :name => 'sysallocunits'},
   ...],
   # Second resultset
-  [count => 41]
+  [:count => 41]
 ]
 ```
 
