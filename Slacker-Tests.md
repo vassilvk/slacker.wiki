@@ -115,7 +115,7 @@ end
 ...
 ```
 
-### <a name="query">sql</a>
+### <a name="sql">sql</a>
 
 The `sql` method represents a more structured approach to SQL script execution.  
 [[SQL Templates]] stored in folder `sql` appear as methods of the `sql` object.
