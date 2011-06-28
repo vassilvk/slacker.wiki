@@ -151,7 +151,7 @@ For example, the above template could be invoked as follows:
 ```
 
 The object returned by `sql` strictly follows the structure of your `sql` folder.  
-For example, if you had the following `sql` folder...
+For example, if the contents of your folder looked like this:
 
     my_project
              └ sql
