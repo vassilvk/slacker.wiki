@@ -5,7 +5,7 @@ Slacker is an RSpec-based framework for developing automated tests for SQL Serve
 * [[Quick Start]]
 * [[Slacker Project]]
 * [[Running Slacker]]
-* [[Slacker Specifications]]
+* [[Slacker Tests]]
 * [[SQL Templates]]
 * [[Generated SQL]]
 * [[Data Fixtures]]
