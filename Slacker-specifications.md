@@ -8,14 +8,14 @@ A specification contains one or more example groups defined using the `describe`
 For example:
 ```ruby
 # Example group
-describe 'My Database' do
+describe 'my_sproc' do
   # First example
-  it 'contains system tables' do
+  it 'does miracles with numbers' do
     # Example code goes here
   end
   
   # Second example
-  it 'can play with numbers' do
+  it 'puts some system sprocs to shame' do
     # Example code goes here
   end
   ...
