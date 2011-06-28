@@ -97,6 +97,6 @@ If a block is passed to `query`, it yields this block and passes the results to 
 query "select id, name from sysobjects where xtype = 'S';" do |res|
   # res contains the resultset of the query
 end
-
+```
 
 TO BE CONTINUED...
