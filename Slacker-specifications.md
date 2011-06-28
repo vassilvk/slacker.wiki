@@ -32,9 +32,8 @@ When you execute `slacker`, it launches RSpec, bootstraps it with the Slacker en
 
 The Slacker environment delivers the Slacker DSL to your specifications. It also  maintains the connection to the target database as well as the evaluation, execution and logging of your [[SQL Templates]].
 
-At runtime Slacker connects to the target database, evaluates and executes the Transact SQL templates used in each example and performs expectation matching and reporting.
-
-Each example is executed in its own T-SQL transaction which is rolled back at the end of the example. This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker - all changes performed by an example are automatically rolled back at the end of the example.
+Each example is executed in its own T-SQL transaction which is rolled back at the end of the example.  
+This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker - all changes performed by an example are automatically rolled back at the end of the example.
 
 ## Slacker DSL
 
