@@ -152,23 +152,25 @@ For example, the above template could be invoked as follows:
 
 The object returned by `sql` strictly follows the structure of your `sql` folder.  
 For example, if you had the following `sql` folder...
+
     my_project
-             |-sql
-                 |-template_x.sql.erb
-                 |-common_templates
-                 |                |-template_y.sql.erb
-                 |                |-tempalte_z.sql.erb
-                 |-special_templates
-                                  |-template_x.sql.erb
+             └ sql
+                 ├ template_x.sql.erb
+                 ├ common_templates
+                 │                ├ template_y.sql.erb
+                 │                └ tempalte_z.sql.erb
+                 └ special_templates
+                                  └ template_x.sql.erb
+
 
 ...the above four templates could be invoked as follows:
+
 ```ruby
 ...
     sql.template_x
     sql.common_templates.template_y
     sql.common_templates.template_z
     sql.special_templates.template_x
-    
 ...
 ```
 
