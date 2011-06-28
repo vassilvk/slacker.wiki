@@ -63,12 +63,31 @@ If the script generates a single resultset (such as in the example above), the r
 For example, the above call will return something of the sort:
 
 ```ruby
-[
-{:id => 4, :name => 'sysrowsetcolumns'},
+[{:id => 4, :name => 'sysrowsetcolumns'},
 {:id => 5, :name => 'sysrowsets'},
 {:id => 7, :name => 'sysallocunits'},
-...
-]
+...]
 ```
 
+When a the script passed to `query` generates multiple resultsets, `query` returns an array of resultsets.
+
+For example:
+
+```ruby
+query "select id, name from sysobjects where xtype = 'S'; select count(*) [count] from sysobjects where xtype = 'S';"
+```
+
+returns...
+
+```ruby
+[
+# First resultset
+  [{:id => 4, :name => 'sysrowsetcolumns'},
+  {:id => 5, :name => 'sysrowsets'},
+  {:id => 7, :name => 'sysallocunits'},
+  ...],
+# Second resultset
+  [count => 41]
+]
+```
 TO BE CONTINUED...
