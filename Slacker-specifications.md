@@ -51,7 +51,7 @@ Use `query` to execute a T-SQL script of one or more statements against the targ
 ```ruby
 describe 'My database' do
   it 'contains system objects' do
-    result1 = query "select id, name from sysobjects where xtype = 'S';"
+    res = query "select id, name from sysobjects where xtype = 'S';"
   end
 end
 ```
@@ -91,12 +91,30 @@ returns...
 ]
 ```
 
+The result of a query is subject to RSpec expectations.  
+For example, the following example makes sure that our database has a system object called "sysrowsetcolumns"
+
+```ruby
+describe 'My database' do
+  it 'contains sysrowsetcolumns' do
+    res = query "select * from sysobjects where xtype = 'S' and name = 'sysrowsetcolumns';"
+    res.count.should == 1
+    res[0][:name].should == 'sysrowsetcolumns';
+  end
+end
+```
+
+
 If a block is passed to `query`, it yields this block and passes the results to it as a block paramater:
 
 ```ruby
-query "select id, name from sysobjects where xtype = 'S';" do |res|
-  # res contains the resultset of the query
+...
+query "select id, name from sysobjects where xtype = 'S' order by name asc;" do |res|
+  res.count.should == 41
+  res[0][:name].should == 'sysallocunits'
+  res[1][:name].should == 'sysasymkeys'
 end
+...
 ```
 
 TO BE CONTINUED...
