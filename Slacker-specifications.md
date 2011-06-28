@@ -26,7 +26,7 @@ end
 
 If you are not familiar with the basic RSpec specification structure, please [read here](http://relishapp.com/rspec/rspec-core/v/2-5/dir/example-groups/basic-structure-describe-it).
 
-## Slacker Execution Workflow
+## Slacker Execution
 
 When you execute `slacker`, it launches RSpec, bootstraps it with the Slacker environment and then executes the specifications.  
 
