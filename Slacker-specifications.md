@@ -45,4 +45,15 @@ Slacker DLS is a collection of database-aware and Slacker project specific metho
 * <a href="#touch_csv">touch_csv</a>
 * <a href="#match">match</a>
 
+### <a name="query">query</a>
+Use `query` to execute a T-SQL script of one or more statements against the target database.  
+
+```ruby
+describe 'My database' do
+  it 'contains system objects' do
+    result = query "select name from sysobjects where xtype = 'S';"
+  end
+end
+```
+
 TO BE CONTINUED...
