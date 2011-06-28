@@ -36,7 +36,7 @@ Slacker executes each example in a separate T-SQL transaction which is rolled ba
 This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker -- all changes performed by an example are automatically rolled back at the end of the example.
 
 ## <a name="slacker_dsl">Slacker DSL</a>
-Slacker DSL is a collection of database-aware and Slacker project specific methods available to your specification code.
+Slacker DSL is a collection of database-aware and Slacker project-specific methods available to your specification code.
 
 * <a href="#query">query</a>
 * <a href="#sql">sql</a>
