@@ -120,7 +120,7 @@ end
 The `sql` method represents a more structured approach to SQL script execution.  
 [[SQL Templates]] stored in folder `sql` appear as methods of the `sql` object.
 
-For example, if we had the following template stored in file `sql/get_sys_objects.sql.erb`:
+For example, if we had the following SQL template stored in file `sql/get_sys_objects.sql.erb`:
 
 ```sql
 select * from sysobjects where xtype = 'S'
