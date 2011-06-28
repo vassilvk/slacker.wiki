@@ -51,7 +51,7 @@ Use `query` to execute a T-SQL script of one or more statements against the targ
 ```ruby
 describe 'My database' do
   it 'contains system objects' do
-    result1 = query "select name, crdate from sysobjects where xtype = 'S';"
+    result1 = query "select id, name from sysobjects where xtype = 'S';"
   end
 end
 ```
@@ -64,9 +64,9 @@ For example, the above call will return something of the sort:
 
 ```ruby
 [
-{:name => 'sysrowsetcolumns', :crdate => '2011-03-23'},
-{:name => 'sysrowsets', :crdate => '2011-03-22'},
-{:name => 'sysallocunits', :crdate => '2011-03-23'},
+{:id => 4, :name => 'sysrowsetcolumns'},
+{:id => 5, :name => 'sysrowsets'},
+{:id => 7, :name => 'sysallocunits'},
 ...
 ]
 ```
