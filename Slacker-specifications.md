@@ -1,7 +1,7 @@
 Slacker is based on [RSpec](https://github.com/rspec/rspec) - the de facto BDD framework for Ruby.  
 As such, a Slacker specification is essentially an RSpec specification (with a twist - keep reading).
 
-An Slacker specification is a Ruby (*.rb) file located in folder `spec` within the project folder.
+A Slacker specification is a Ruby (*.rb) file located in folder `spec` within the project folder.
 
 A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
 
