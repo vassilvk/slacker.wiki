@@ -103,7 +103,7 @@ end
 ```
 
 
-If a block is passed to `query`, it yields this block and passes the results to it as a block paramater:
+If a block is passed to `query`, it yields this block and passes the results to it as a block parameter:
 
 ```ruby
 ...
