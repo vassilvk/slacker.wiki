@@ -74,20 +74,22 @@ When a the script passed to `query` generates multiple resultsets, `query` retur
 For example:
 
 ```ruby
-query "select id, name from sysobjects where xtype = 'S'; select count(*) [count] from sysobjects where xtype = 'S';"
+query "select id, name from sysobjects where xtype = 'S'; select count(*) [count] from sysobjects;"
 ```
 
 returns...
 
 ```ruby
 [
-# First resultset
+  # First resultset
   [{:id => 4, :name => 'sysrowsetcolumns'},
   {:id => 5, :name => 'sysrowsets'},
   {:id => 7, :name => 'sysallocunits'},
   ...],
-# Second resultset
+  # Second resultset
   [count => 41]
 ]
 ```
+
+
 TO BE CONTINUED...
