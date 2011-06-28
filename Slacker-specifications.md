@@ -91,5 +91,12 @@ returns...
 ]
 ```
 
+If a block is passed to `query`, it yields this block and passes the results to it as a block paramater:
+
+```ruby
+query "select id, name from sysobjects where xtype = 'S';" do |res|
+  # res contains the resultset of the query
+end
+
 
 TO BE CONTINUED...
