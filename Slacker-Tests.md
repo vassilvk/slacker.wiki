@@ -115,4 +115,25 @@ end
 ...
 ```
 
+### <a name="query">sql</a>
+
+The `sql` method represents a more structured approach to SQL script execution.  
+[[SQL Templates]] stored in folder `sql` appear as methods of the `sql` object.
+
+For example, if we had the following template stored in file `sql/get_sys_objects.sql.erb`:
+
+```sql
+select * from sysobjects where xtype = 'S'
+```
+
+...it could be invoked as follows:
+
+```ruby
+describe 'My database' do
+  it 'contains system objects' do
+    res = sql.get_sys_objects
+  end
+end
+```
+
 TO BE CONTINUED...
