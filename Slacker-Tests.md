@@ -72,7 +72,9 @@ When a the script passed to `query` generates multiple resultsets, `query` retur
 For example:
 
 ```ruby
-query "select id, name from sysobjects where xtype = 'S'; select count(*) [count] from sysobjects;"
+...
+    res = query "select id, name from sysobjects where xtype = 'S'; select count(*) c from sysobjects;"
+...
 ```
 
 returns...
@@ -85,7 +87,7 @@ returns...
   {:id => 7, :name => 'sysallocunits'},
   ...],
   # Second resultset
-  [:count => 41]
+  [:c => 41]
 ]
 ```
 
@@ -119,9 +121,9 @@ end
 
 Method `sql` represents a more structured approach to SQL script execution.
 
-The `sql` folder of a [[Slacker project]] contains SQL Templates. A SQL template is an ERB (Embedded Ruby) template file which contains a T-SQL script optionally intermixed with Ruby code.
+The `sql` folder of a [[Slacker project]] contains SQL templates. A SQL template is an ERB (Embedded Ruby) template file which contains a T-SQL script optionally intermixed with Ruby code.
 
-Here's an example of a simple SQL template stored in file `sql/get_top_sys_object.sql.erb`. This one is pure SQL:
+Here's an example of a simple pure SQL template (no Ruby) stored in file `sql/get_top_sys_object.sql.erb`:
 
 ```sql
 declare @x varchar(250);
@@ -129,28 +131,23 @@ select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
 select @x as [name];
 ```
 
-All [[SQL Templates]] appear as methods of the object returned by method `sql`.  
-For example, the above template it could be invoked as follows:
+A SQL template stored in folder `sql` automatically appears as a method of the object returned by method `sql`.  
+For example, the above template could be invoked as follows:
 
 ```ruby
-describe 'My database' do
-  it 'contains system objects' do
+...
     res = sql.get_top_sys_object
-    res[0][:name].should == 'sysallocunits'
-  end
-end
+...
 ```
 
 ...or like this:
 
 ```ruby
-describe 'My database' do
-  it 'contains system objects' do
+...
     sql.get_top_sys_object do |res|
-      res[0][:name].should == 'sysallocunits'
+      ...
     end
-  end
-end
+...
 ```
 
 
