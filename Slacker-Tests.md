@@ -49,7 +49,7 @@ Use `query` to execute a T-SQL script of one or more statements against the targ
 ```ruby
 describe 'My database' do
   it 'contains system objects' do
-    res = query "select id, name from sysobjects where xtype = 'S';"
+    res = query("select id, name from sysobjects where xtype = 'S';")
   end
 end
 ```
@@ -73,7 +73,7 @@ For example:
 
 ```ruby
 ...
-    res = query "select id, name from sysobjects where xtype = 'S'; select count(*) c from sysobjects;"
+    res = query("select id, name from sysobjects where xtype = 'S'; select count(*) c from sysobjects;")
 ...
 ```
 
@@ -97,7 +97,7 @@ For example, the following example makes sure that our database has a system obj
 ```ruby
 describe 'My database' do
   it 'contains sysrowsetcolumns' do
-    res = query "select * from sysobjects where xtype = 'S' and name = 'sysrowsetcolumns';"
+    res = query("select * from sysobjects where xtype = 'S' and name = 'sysrowsetcolumns';")
     res.count.should == 1
     res[0][:name].should == 'sysrowsetcolumns';
   end
@@ -183,7 +183,7 @@ For example, if we called a template like this:
 
 ```ruby
   ...
-  res = sql.template_name :age_limit => 17, :name => 'John'
+  res = sql.template_name(:age_limit => 17, :name => 'John')
   ...
 ```
 
@@ -215,7 +215,7 @@ For example, if we had the following `data/my_data.csv` file:
 
 ```ruby
   ...
-    my_csv = csv 'my_data.csv'
+    my_csv = csv('my_data.csv')
   ...
 ```
 
@@ -234,7 +234,7 @@ We can load it into table `dbo.MyCustomer` from within a Slacker specification:
 
 ```ruby
   ...
-    load_csv 'my_data.csv', 'dbo.MyCustomer'
+    load_csv('my_data.csv', 'dbo.MyCustomer')
   ...
 ```
 
@@ -245,9 +245,9 @@ Note that the column names of the CSV file must exist in the target table, other
 `load_csv' can be used to load data from a Table::CSV object too:
 ```ruby
   ...
-    my_csv_obj = csv 'my_data.csv'
+    my_csv_obj = csv('my_data.csv')
     my_csv_obj[0][:name] = 'Peter' # Replace John with Peter
-    load_csv my_csv_obj, 'dbo.MyCustomer'
+    load_csv(my_csv_obj, 'dbo.MyCustomer')
   ...
 ```
 
