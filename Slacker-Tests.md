@@ -338,6 +338,6 @@ This would generate the following Table::CSV object:
 {:name => 'Hunter', :age => '20', :attr1 => 'abc_3', :attr2 => 'xyz_3'}]
 ```
 
-`touch_csv` takes the third parameter as an indication that the values for the fields whose names are keys in that hash have to be generated. `touch_csv` generates those values by appending the index of the current record (starting at 1) to the value associated with the field's name.
+`touch_csv` takes the third parameter as an indication that the values for the fields whose names are keys in that hash have to be generated. The value generation is performed by appending the index of the current record (starting at 1) to the value associated with the field's name.
 
 TO BE CONTINUED...
