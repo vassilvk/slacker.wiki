@@ -7,15 +7,15 @@ This will create a new project populated with some sample test specifications, s
 A Slacker project has the following structure:
 
     project_name
-               |- database.yml
-               |+ spec
-               |+ sql
-               |+ data
-               |- lib
-               |    |+ helpers
-               |- debug
-                      |+ passed_examples
-                      |+ failed_examples
+               ├ database.yml
+               ├+ spec
+               ├+ sql
+               ├+ data
+               ├ lib
+               │    └+ helpers
+               └ debug
+                      ├+ passed_examples
+                      └+ failed_examples
 
 * __database.yml__
 
