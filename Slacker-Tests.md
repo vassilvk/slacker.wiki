@@ -202,4 +202,8 @@ select * from customer
     and first_name = 'John';
 ```
 
+### <a name="csv">csv</a>
+
+Method `csv` loads CSV files from folder `<project>\data` into memory and returns a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.
+
 TO BE CONTINUED...
