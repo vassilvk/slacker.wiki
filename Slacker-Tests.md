@@ -187,13 +187,12 @@ For example, if we called a template like this:
   res = sql.template_name :age_limit => 17, :name => 'John'
   ...
 ```
+
 ...and if the code of the template looked like this...
 
-```ruby
-select * from customer
-  where age > <%= options[:age_limit] %>
-    and first_name = '<%= options[:name] %>';
-```
+    select * from customer
+      where age > <%= options[:age_limit] %>
+        and first_name = '<%= options[:name] %>';
 
 ...Slacker will evaluate the template to the following SQL script:
 
