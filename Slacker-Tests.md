@@ -268,7 +268,7 @@ We can call touch_csv to generate this CSV object for us:
 ```ruby
   ...
    csv_obj = touch_csv 'one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
-                                                 {:name => 'John'},
+                                                 {:name => 'Ethan'},
                                                  {:name => 'Hunter'},
                                                  {:name => 'Kyle', :age => '23'},
                                                  {:name => 'Jennifer'}]
@@ -278,11 +278,13 @@ We can call touch_csv to generate this CSV object for us:
 This will generate the following Table::CSV Object
 
 ```ruby
-{:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
-{:name => 'John', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
+[{:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
+{:name => 'Ethan', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
 {:name => 'Hunter', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
 {:name => 'Kyle', :age => '23', :attr1 => 'abc', :attr2 => 'xyz'},
-{:name => 'Jennifer', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
+{:name => 'Jennifer', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'}]
 ```
+
+`touch_csv` loads the CSV file passed as the first parameter and then modifies it according to the hash-array passed as a second parameter. If the hash-array contains more records than the source CSV file, `touch_csv` pads the result with records copied from the source CSV and then applies changes to the fields according to the hash-array.
 
 TO BE CONTINUED...
