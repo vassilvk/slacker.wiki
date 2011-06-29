@@ -342,7 +342,7 @@ This would generate the following Table::CSV object:
 
 `touch_csv` takes the third parameter as an indication that the values for the fields whose names are keys in that hash have to be generated. The value generation is performed by appending the index of the current record (starting at 1) to the value associated with the field's name in the third parameter passed to `touch_csv`.
 
-### <a name="match">macth</a>
+### <a name="match">match</a>
 `match` is a custom Slacker matcher used to compare the resultset returned by the `query` method or a `sql` template with the contents of a CSV file or a Table::CSV object.  
 
 For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, if those results are in a tabular format, we could compare them with the expected data stored in a CSV file like this:
