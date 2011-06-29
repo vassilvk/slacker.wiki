@@ -204,7 +204,7 @@ select * from customer
 
 ### <a name="csv">csv</a>
 
-Method `csv` loads a CSV file from folder `<project>\data` and returns a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.
+Method `csv` loads a CSV file from folder `data` and returns a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.
 
 For example, if we had the following `data/my_data.csv` file:
 
@@ -225,7 +225,7 @@ The `csv` method is used to dynamically generate examples based on [[test matric
 
 ### <a name="load_csv">load_csv</a>
 
-Use `load_csv` to load the data from a csv file located in the `data` folder directly into a table in the target database.  
+Use `load_csv` to load a CSV file directly into a table in the target database.  
 For example, if we had the following `data/my_data.csv` file:
 
     "name","age"
@@ -242,6 +242,6 @@ We can load it into table `dbo.MyCustomer` from within a Slacker specification:
 
 This generates an `INSERT` SQL statement with `UNION ALL` to combine the CSV data into a resultset which is then loaded into the target table. No data is deleted from the table prior to the INSERT.
 
-Note that the column names of the CSV file and the target table must match, otherwise you will get an error while Slacker executes the generated INSERT SQL script.
+Note that the column names of the CSV file must exist in the target table, otherwise you will get an error while Slacker executes the generated INSERT SQL script.
 
 TO BE CONTINUED...
