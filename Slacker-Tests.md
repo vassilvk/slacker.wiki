@@ -358,5 +358,10 @@ Slacker performs an exact match of the resultset with the contents of the CSV fi
     Failure/Error: sql.get_calculated_data.should match('expected_result.csv')
       Field "xyz", Record 12: Expected value "12.5", got "9.65"
 
-
-TO BE CONTINUED...
+Of course `match` can be used with pre-loaded Table::CSV objects:
+```ruby
+  ...
+    csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
+    sql.get_calculated_data.should match(csv_obj)
+  ...
+```
