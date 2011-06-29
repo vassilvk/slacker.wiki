@@ -275,7 +275,7 @@ We can call touch_csv to generate this CSV object for us:
   ...
 ```
 
-This will generate the following Table::CSV Object
+This will generate the following Table::CSV Object, which can then be used with other CSV methods such as `load_csv` and `match`:
 
 ```ruby
 [{:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
@@ -294,7 +294,8 @@ If you need to modify only the first record of a CSV file, you can simply pass a
    csv_obj = touch_csv('one_good_customer.csv', {:name => 'Melissa', :age => '13'})
   ...
 ```
-...or:
+
+...or simply:
 
 ```ruby
   ...
@@ -304,6 +305,7 @@ If you need to modify only the first record of a CSV file, you can simply pass a
 
 
 `touch_csv` can also be called with a pre-loaded CSV object:
+
 ```ruby
   ...
    csv_obj1 = csv('my_data.csv')
@@ -311,6 +313,27 @@ If you need to modify only the first record of a CSV file, you can simply pass a
    csv_obj2 = touch_csv(csv_obj1, :x => 'xyz')
   ...
 ```
+
+In case you need to generate data for particular fields and you don't really care what the values are, as long as they are unique per record, you can use the third parameter of `touch_csv`.  
+Consider again our `one_good_customer.csv` CSV file located in `data`:
+
+    "name", "age", "attr1", "attr2"
+    "John","20","abc", "xyz"
+
+If we wanted to generate a 3-record CSV object with predefined names and unique values for fields `attr1` and `attr2`, we would call `touch_csv` like this:
+
+```ruby
+  ...
+   csv_obj = touch_csv('one_good_customer.csv',
+                         [{:name => 'Melissa'},
+                         {:name => 'Ethan'},
+                         {:name => 'Hunter'},
+                         {:name => 'Kyle'},
+                         {:name => 'Jennifer'}],
+                       {:attr1 => 'attr1_prefix', :attr2 => 'attr2_prefix})
+  ...
+```
+
 
 
 TO BE CONTINUED...
