@@ -46,7 +46,8 @@ describe 'my_nifty_sproc' do
 end
 ```
 
-The code passed to `before(:each)` is executed before every example in the group. One can use `after(:each)` as a way to tear down the context, but as you will see, you rarely need to use `after(:each)` in Slacker, because all examples are executed in their own isolated transactions which are automatically rolled back as soon as the example is complete.
+The code passed to `before(:each)` is executed before every example in the group.  
+One can use `after(:each)` as a way to tear down the context, but as you will see, you rarely need to use `after(:each)` in Slacker, because all examples are executed in their own isolated transactions which are automatically rolled back as soon as the example is complete.
 
 ## Slacker Execution
 
