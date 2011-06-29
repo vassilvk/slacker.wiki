@@ -59,7 +59,7 @@ Slacker executes each example in a separate T-SQL transaction which is rolled ba
 
 All the code of an example, including the `before(:each)` and `after(:each)` blocks, is executed in the context of a single transaction.
 
-The transaction begins before executing the first `before(:each)` block of the example (or before the example begins in case there is no `before(:each)` block) and is rolled back after the last `after(:each)` block (or after the example completes or fails).  
+The transaction begins before executing the first `before(:each)` block of the example (or before the example begins in case there is no `before(:each)` block for the example) and is rolled back after the last `after(:each)` block of the example (or after the example completes or fails in case there is no `after(:each)` block for the example).  
 
 This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker -- all changes performed by an example are automatically rolled back at the end of the example.
 
