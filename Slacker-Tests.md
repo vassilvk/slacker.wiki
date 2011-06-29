@@ -325,13 +325,17 @@ If we wanted to generate a 3-record CSV object with predefined names and unique 
 ```ruby
   ...
    csv_obj = touch_csv('one_good_customer.csv',
-                         [{:name => 'Melissa'},
-                         {:name => 'Ethan'},
-                         {:name => 'Hunter'},
-                         {:name => 'Kyle'},
-                         {:name => 'Jennifer'}],
-                       {:attr1 => 'attr1_prefix', :attr2 => 'attr2_prefix})
+                         [{:name => 'Melissa'}, {:name => 'Ethan'}, {:name => 'Hunter'}],
+                         {:attr1 => 'abc_', :attr2 => 'xyz_'})
   ...
+```
+
+This would generate the following Table::CSV object:
+
+```ruby
+[{:name => 'Melissa', :age => '20', :attr1 => 'abc_1', :attr2 => 'xyz_1'},
+{:name => 'Ethan', :age => '20', :attr1 => 'abc_2', :attr2 => 'xyz_2'},
+{:name => 'Hunter', :age => '20', :attr1 => 'abc_3', :attr2 => 'xyz_3'}]
 ```
 
 
