@@ -204,6 +204,22 @@ select * from customer
 
 ### <a name="csv">csv</a>
 
-Method `csv` loads CSV files from folder `<project>\data` into memory and returns a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.
+Method `csv` loads a CSV file from folder `<project>\data` and returns a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.
+
+For example, if we had the following `data/my_data.csv` file:
+
+    "name","age"
+    "John", 23
+    "Melissa", 21
+    ...
+
+we would be able to access the data in this file from the code of a Slacker specification as follows:
+
+```ruby
+  ...
+    my_csv = csv 'my_data.csv'
+  ...
+```
+
 
 TO BE CONTINUED...
