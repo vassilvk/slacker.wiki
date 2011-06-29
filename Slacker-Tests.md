@@ -47,7 +47,7 @@ end
 ```
 
 The code passed to `before(:each)` is executed before every example in the group.  
-One can use `after(:each)` as a way to tear down the context, but as you will see, you rarely need to use `after(:each)` in Slacker, because all examples are executed in their own isolated transactions which are automatically rolled back as soon as the example is complete.
+One can use `after(:each)` as a way to tear down the context, but as you will see, you rarely need to use `after(:each)` in Slacker, because all examples are executed in their own isolated transaction which is automatically rolled back as soon as the example is complete.
 
 ## Slacker Execution
 
