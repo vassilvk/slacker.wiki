@@ -246,6 +246,7 @@ Note that the column names of the CSV file must exist in the target table, other
 ```ruby
   ...
     my_csv_obj = csv 'my_data.csv'
+    my_csv_obj[0][:name] = 'Peter'
     load_csv my_csv_obj, 'dbo.MyCustomer'
   ...
 ```
