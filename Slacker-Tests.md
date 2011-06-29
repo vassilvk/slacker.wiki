@@ -176,9 +176,9 @@ For example, if the contents of your `sql` folder looked like this:
 ...
 ```
 
-__Template Parameters__
+__SQL Template Parameters__
 
-When a template is invoked with a hash passed as a parameter, this hash becomes available to the template's Ruby code through the `options` method.  
+When a SQL template is invoked with a hash passed as a parameter, this hash becomes available to the template's Ruby code through the `options` method.  
 
 For example, if we called a template like this:
 
