@@ -22,7 +22,11 @@ describe 'my_nifty_sproc' do
 end
 ```
 
-Just like in any regular RSpec specification, a Slacker spec can have the classic setup-teardown through before(:each) and after(:each):
+If you are not familiar with the basic RSpec specification structure, please [take a look here](http://relishapp.com/rspec/rspec-core/v/2-5/dir/example-groups/basic-structure-describe-it).
+
+__Context Setup__
+
+Just like in any regular RSpec specification, a Slacker spec can have a common context setup through before(:each):
 
 ```ruby
 # spec/my_nifty_sproc_spec.rb
@@ -31,10 +35,7 @@ Just like in any regular RSpec specification, a Slacker spec can have the classi
 describe 'my_nifty_sproc' do
   before(:each) do
     # Setup code goes here
-  end
-
-  after(:each) do
-    # Teardown code goes here
+    # This code will be executed before each example in the group
   end
 
   it 'does miracles with numbers' do
@@ -45,10 +46,7 @@ describe 'my_nifty_sproc' do
 end
 ```
 
-The code passed to `before(:each)` is executed before every example in the group. Similarly, the code passed to `after(:each)` is executed after each example.  
-
-
-If you are not familiar with the basic RSpec specification structure, please [take a look here](http://relishapp.com/rspec/rspec-core/v/2-5/dir/example-groups/basic-structure-describe-it).
+The code passed to `before(:each)` is executed before every example in the group. One can use `after(:each)` as a way to tear down the context, but as you will see, you rarely need to use `after(:each)` in Slacker, because all examples are executed in their own isolated transactions which are automatically rolled back as soon as the example is complete.
 
 ## Slacker Execution
 
