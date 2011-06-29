@@ -176,4 +176,29 @@ For example, if the contents of your `sql` folder looked like this:
 ...
 ```
 
+#### Parameters
+When a hash is passed as a parameter to a template method, this hash becomes available to the template's Ruby code through the `options` method.  
+
+For example, if we called a template like this:
+
+```ruby
+  ...
+  res = sql.template_name :age_limit => 17, :name => 'John'
+  ...
+```
+...and if the code of the template looked like this...
+
+```sql
+select * from customer
+  where age > <%= options[:age_limit] %>
+    and first_name = '<%= options[:name] %>';
+```
+
+...Slacker will evaluate the template to the following SQL script:
+
+select * from customer
+  where age > 17
+    and first_name = 'John';
+
+
 TO BE CONTINUED...
