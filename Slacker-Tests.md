@@ -189,7 +189,7 @@ For example, if we called a template like this:
 ```
 ...and if the code of the template looked like this...
 
-```erb
+```ruby
 select * from customer
   where age > <%= options[:age_limit] %>
     and first_name = '<%= options[:name] %>';
