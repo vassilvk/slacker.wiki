@@ -53,13 +53,13 @@ One can use `after(:each)` as a way to tear down the context, but as you will se
 
 When you execute `slacker`, it launches RSpec, bootstraps it with the Slacker environment and then executes the specifications.  
 
-The Slacker environment delivers a <a href="#slacker_dsl">Slacker DSL</a> to your specifications. It also  maintains the connection to the target database, the evaluation and execution of your SQL scripts as well as logging the T-SQL generated for each example.
+The Slacker environment delivers a <a href="#slacker_dsl">Slacker DSL</a> to your specifications. It also  maintains the connection to the target database, the evaluation and execution of your SQL scripts as well as the logging of the T-SQL generated for each example.
 
 Slacker executes each example in a separate T-SQL transaction which is rolled back after the example is complete.  
 
-All the code of an example, including the `before(:each)` and `after(:each)` blocks, is executed in the context of a single transaction.
+All the code of an example, including the `before(:each)` and `after(:each)` blocks, is executed in the context of its  transaction.
 
-The transaction begins before executing the first `before(:each)` block of the example (or before the example begins in case there is no `before(:each)` block for the example) and is rolled back after the last `after(:each)` block of the example (or after the example completes or fails in case there is no `after(:each)` block for the example).  
+The transaction of an example begins before executing the first `before(:each)` block of the example (or before the example begins in case there is no `before(:each)` block for the example) and is rolled back after the last `after(:each)` block of the example (or after the example completes or fails in case there is no `after(:each)` block for the example).  
 
 This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker -- all changes performed by an example and its `before(:each)` and `after(:each)` blocks are automatically rolled back at the end of the example.
 
