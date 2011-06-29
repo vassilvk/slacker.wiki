@@ -53,7 +53,7 @@ One can use `after(:each)` as a way to tear down the context, but as you will se
 
 When you execute `slacker`, it launches RSpec, bootstraps it with the Slacker environment and then executes the specifications.  
 
-The Slacker environment delivers a <a href="#slacker_dsl">Slacker-specific DSL</a> (domain specific language) to your specifications. It also  maintains the connection to the target database, the evaluation and execution of your SQL scripts as well as logging the T-SQL generated for each example.
+The Slacker environment delivers a <a href="#slacker_dsl">Slacker DSL</a> to your specifications. It also  maintains the connection to the target database, the evaluation and execution of your SQL scripts as well as logging the T-SQL generated for each example.
 
 Slacker executes each example in a separate T-SQL transaction which is rolled back after the example is complete.  
 
@@ -63,7 +63,7 @@ The transaction begins before executing the first `before(:each)` block of the e
 
 This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker -- all changes performed by an example and its `before(:each)` and `after(:each)` blocks are automatically rolled back at the end of the example.
 
-## <a name="slacker_dsl">Slacker DSL</a>
+## <a name="slacker_dsl">Slacker DSL (domain specific language)</a>
 Slacker DSL is a collection of database-aware and Slacker project-specific methods available to your specification code.
 
 * <a href="#query">query</a>
