@@ -255,5 +255,34 @@ This is useful in case you need to modify the CSV data before loading it into th
 
 ### <a name="touch_csv">touch_csv</a>
 
+`touch_csv` is a data generator which helps you generate a Table::CSV object with an arbitrary number of records populated with data based on a template CSV file.  
+
+Let's say that you have the following single-record CSV file `data/one_good_customer.csv`:
+
+    "name", "age", "attr1", "attr2"
+    "John","20","abc", "xyz"
+
+Now let's say we had to load a database table with 5 records similar to the above record, but with unique names.  
+We can call touch_csv to generate this CSV object for us:
+
+```ruby
+  ...
+   csv_obj = touch_csv 'one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
+                                                 {:name => 'John'},
+                                                 {:name => 'Hunter'},
+                                                 {:name => 'Kyle', :age => '23'},
+                                                 {:name => 'Jennifer'}]
+  ...
+```
+
+This will generate the following Table::CSV Object
+
+```ruby
+{:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
+{:name => 'John', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
+{:name => 'Hunter', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
+{:name => 'Kyle', :age => '23', :attr1 => 'abc', :attr2 => 'xyz'},
+{:name => 'Jennifer', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
+```
 
 TO BE CONTINUED...
