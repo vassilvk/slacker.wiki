@@ -356,7 +356,7 @@ For example, if we loaded data into a table through a complex stored procedure a
 Slacker performs an exact match of the resultset with the contents of the CSV file. If it finds that the resultset does not match the CSV file it fails the test with a message similar to:
 
     Failure/Error: sql.get_calculated_data.should match('expected_result.csv')
-      Field "xyz", Record 12: Expected value "XC", got "9"
+      Field "xyz", Record 12: Expected value "12.5", got "9.65"
 
 
 TO BE CONTINUED...
