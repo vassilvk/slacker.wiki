@@ -267,11 +267,11 @@ We can call touch_csv to generate this CSV object for us:
 
 ```ruby
   ...
-   csv_obj = touch_csv 'one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
+   csv_obj = touch_csv('one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
                                                  {:name => 'Ethan'},
                                                  {:name => 'Hunter'},
                                                  {:name => 'Kyle', :age => '23'},
-                                                 {:name => 'Jennifer'}]
+                                                 {:name => 'Jennifer'}])
   ...
 ```
 
@@ -286,5 +286,31 @@ This will generate the following Table::CSV Object
 ```
 
 `touch_csv` loads the CSV file passed as the first parameter and then modifies it according to the hash-array passed as a second parameter. If the hash-array contains more records than the source CSV file, `touch_csv` pads the result with records copied from the source CSV and then applies changes to the fields according to the hash-array.
+
+If you need to modify only the first record of a CSV file, you can simply pass a hash as the second parameter to `touch_csv`:
+
+```ruby
+  ...
+   csv_obj = touch_csv('one_good_customer.csv', {:name => 'Melissa', :age => '13'})
+  ...
+```
+...or:
+
+```ruby
+  ...
+   csv_obj = touch_csv('one_good_customer.csv', :name => 'Melissa', :age => '13')
+  ...
+```
+
+
+`touch_csv` can also be called with a pre-loaded CSV object:
+```ruby
+  ...
+   csv_obj1 = csv('my_data.csv')
+   ...
+   csv_obj2 = touch_csv(csv_obj1, :x => 'xyz')
+  ...
+```
+
 
 TO BE CONTINUED...
