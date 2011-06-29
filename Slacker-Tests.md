@@ -1,7 +1,7 @@
 Slacker is based on [RSpec](https://github.com/rspec/rspec) - the de facto BDD framework for Ruby.  
 As such, a Slacker test is essentially an RSpec specification (with a twist - keep reading).
 
-All specifications (or tests) located in the `spec` sub-folder of the [[Slacker project]]. A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
+All specifications (or tests) are located in the `spec` sub-folder of the [[Slacker project]]. A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
 
 For example:
 ```ruby
@@ -21,6 +21,32 @@ describe 'my_nifty_sproc' do
   ...
 end
 ```
+
+Just like in any regular RSpec specification, a Slacker spec can have the classic setup-teardown through before(:each) and after(:each):
+
+```ruby
+# spec/my_nifty_sproc_spec.rb
+
+# Example group
+describe 'my_nifty_sproc' do
+  before(:each) do
+    # Setup code goes here
+  end
+
+  after(:each) do
+    # Teardown code goes here
+  end
+
+  it 'does miracles with numbers' do
+  ...  
+
+  it 'puts some system sprocs to shame' do
+  ...
+end
+```
+
+The code passed to `before(:each)` is executed before every example in the group. Similarly, the code passed to `after(:each)` is executed after each example.  
+
 
 If you are not familiar with the basic RSpec specification structure, please [take a look here](http://relishapp.com/rspec/rspec-core/v/2-5/dir/example-groups/basic-structure-describe-it).
 
