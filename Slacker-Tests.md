@@ -213,13 +213,15 @@ For example, if we had the following `data/my_data.csv` file:
     "Melissa", 21
     ...
 
-we would be able to access the data in this file from the code of a Slacker specification as follows:
+...we would be able to access the above data from any a Slacker specification as follows:
 
 ```ruby
   ...
     my_csv = csv 'my_data.csv'
   ...
 ```
+
+The `csv` method is used to dynamically generate examples based on [[test matrices]] stored in CSV files.  
 
 
 TO BE CONTINUED...
