@@ -118,7 +118,6 @@ end
 ```
 
 ### <a name="sql">sql</a>
-
 Method `sql` represents a more structured approach to SQL script execution.
 
 The `sql` folder of a [[Slacker project]] contains SQL templates. A SQL template is an ERB (Embedded Ruby) template file which contains a T-SQL script optionally intermixed with Ruby code.
@@ -203,7 +202,6 @@ select * from customer
 ```
 
 ### <a name="csv">csv</a>
-
 Method `csv` loads a CSV file from folder `data` and returns a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.
 
 For example, if we had the following `data/my_data.csv` file:
@@ -221,10 +219,10 @@ For example, if we had the following `data/my_data.csv` file:
   ...
 ```
 
-The `csv` method is used to dynamically generate examples based on [[test matrices]] stored in CSV files.  
+Method `csv` is used to dynamically generate examples based on [[test matrices]] stored in CSV files.  
+
 
 ### <a name="load_csv">load_csv</a>
-
 Use `load_csv` to load a CSV file directly into a table in the target database.  
 For example, if we had the following `data/my_data.csv` file:
 
