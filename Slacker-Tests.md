@@ -177,7 +177,7 @@ For example, if the contents of your `sql` folder looked like this:
 ```
 
 #### Parameters
-When a hash is passed as a parameter to a template method, this hash becomes available to the template's Ruby code through the `options` method.  
+When a template is invoked with a hash passed as a parameter, this hash becomes available to the template's Ruby code through the `options` method.  
 
 For example, if we called a template like this:
 
@@ -188,7 +188,7 @@ For example, if we called a template like this:
 ```
 ...and if the code of the template looked like this...
 
-```sql
+```erb
 select * from customer
   where age > <%= options[:age_limit] %>
     and first_name = '<%= options[:name] %>';
@@ -196,9 +196,10 @@ select * from customer
 
 ...Slacker will evaluate the template to the following SQL script:
 
+```sql
 select * from customer
   where age > 17
     and first_name = 'John';
-
+```
 
 TO BE CONTINUED...
