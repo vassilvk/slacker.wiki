@@ -242,4 +242,17 @@ This generates an `INSERT` SQL statement with `UNION ALL` to combine the CSV dat
 
 Note that the column names of the CSV file must exist in the target table, otherwise you will get an error while Slacker executes the generated INSERT SQL script.
 
+`load_csv' can be used to load data from a Table::CSV object too:
+```ruby
+  ...
+    my_csv_obj = csv 'my_data.csv'
+    load_csv my_csv_obj, 'dbo.MyCustomer'
+  ...
+```
+
+This is useful in case you need to modify the CSV data before loading it into the table.  
+
+### <a name="touch_csv">touch_csv</a>
+
+
 TO BE CONTINUED...
