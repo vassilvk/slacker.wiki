@@ -31,7 +31,7 @@ At this point Slacker only supports SQL Server Authentication.
 If you are getting YAML-related errors after you modify database.yml, make sure you've put a space between each property name and value.
 
 * __spec__ - Contains your [[Slacker tests]] (also known as specifications).
-* __sql__- Contains your SQL templates invoked by the specifications.  
+* __sql__ - Contains your SQL templates invoked by the specifications.  
 A SQL template is a Transact SQL script, which can be invoked from within a specification through Slacker's DSL object `sql`. A SQL template can optionally accept parameters. 
 * __data__ - Contains your CSV data files.  
 Here you can store data fixtures (seed data), expected resultsets and test matrices. These files are available to your specifications through Slacker's DSL methods `csv`, `load_csv` and `touch_csv`.
