@@ -41,3 +41,5 @@ Slacker doesn't auto-load files outside of `lib/helpsers`, however any Ruby clas
 * __debug__ - Contains the SQL scripts generated as a result of a Slacker execution.  
 `debug/passed_examples` and `debug/failed_examples` contain the SQL script for all passed and failed examples in your specifications. The SQL script of a failed example is your way to debugging issues with your Slacker specifications.  
 Every time Slacker is executed, it empties these folders and re-populates them with the new results.
+
+> See [[Slacker Tests]] for more information.
