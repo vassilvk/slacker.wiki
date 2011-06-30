@@ -8,5 +8,5 @@ Slacker is an RSpec-based framework for developing automated tests for SQL Serve
 * [[Slacker Tests]]
 * [[Helper Modules]]
 
-Slacker Mailing List:
+* Slacker Mailing List:  
 <https://groups.google.com/forum/#!forum/ruby_slacker>
