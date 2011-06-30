@@ -17,3 +17,5 @@ You can also use wild-cards to filter files by name:
 To run all the specifications located in a specific folder and all its sub-folders use the following wildcard:
 
     slacker spec/my_special_cases/**
+
+> See [[Slacker Tests]] for more information.
