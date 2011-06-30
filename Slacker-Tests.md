@@ -395,3 +395,5 @@ Of course `match` can be used with pre-loaded CSV::Table objects:
     sql.get_calculated_data.should match(csv_obj)
   ...
 ```
+
+See [[Helper Modules]] to learn how to implement common functionality shared across specifications.
