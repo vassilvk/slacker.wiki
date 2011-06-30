@@ -3,8 +3,9 @@ You can factor out those common methods in their own Ruby modules.
 
 Just create a Ruby module in folder `lib\helpers` and Slacker will automatically make the instance methods of this module available to all your specifications.
 
-For example, if we had the following file: `lib\helper\my_common_methods.rb`:
+For example, if we create the following file: `lib\helper\my_common_methods.rb`:
 ```ruby
+# lib\helper\my_common_methods.rb
 module MyCommonMethods
   # Delete all records from MyTable and load a file into it
   def load_file_into_my_table(csv_file)
