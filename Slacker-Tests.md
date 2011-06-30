@@ -396,5 +396,27 @@ Of course `match` can be used with pre-loaded CSV::Table objects:
   ...
 ```
 
----
+## Common Methods
+Very often two or more examples share the same functionality. If you see that you are typing the same code over and over again in different examples, you can factor that code out in a method like this:
+
+```ruby
+describe 'XYZ' do
+  def my_common_method(param1, param2)
+  ...
+  end
+
+  it 'should work as expected with abc and xyz' do
+    ...
+    my_common_method('abc', 'xyz')
+    ...
+  end
+
+  it 'should work as expected with bbc and nbc' do
+    ...
+    my_common_method('bbc', 'nbc')
+    ...
+  end
+end
+```
+
 See [[Helper Modules]] to learn how to share functionality across specifications.
