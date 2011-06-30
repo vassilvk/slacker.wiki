@@ -7,3 +7,5 @@
 Runs on Windows and Linux.
 
 _Note_: Before installing on Windows, you need to install the [Ruby Windows Development Kit](https://github.com/oneclick/rubyinstaller/wiki/Development-Kit).
+
+> See [[Quick Start]] to get started with Slacker.
