@@ -15,7 +15,7 @@ module MyCommonMethods
 end
 ```
 
-...method `load_file_into_my_table` automatically becomes available to your specification code:
+...method `load_file_into_my_table` will automatically become available to your specification code:
 
 ```ruby
 describe 'My fabulous sproc'
