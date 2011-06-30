@@ -1,5 +1,7 @@
 Sometimes you find yourself writing the same helper method over and over again in every specification.  
-You can factor out those common methods in their own Ruby modules. Just create a Ruby module in folder `lib\helpers` and the methods of those modules will become available to all your specifications.
+You can factor out those common methods in their own Ruby modules.
+
+Just create a Ruby module in folder `lib\helpers` and Slacker will automatically make the instance methods of this module available to all your specifications.
 
 For example, if we had the following file: `lib\helper\my_common_methods.rb`:
 ```ruby
