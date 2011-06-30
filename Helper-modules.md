@@ -34,6 +34,6 @@ For example, if you had a Ruby class implemented in `lib\my_nifty_class.rb`, you
 require 'my_nifty_class'
 
 describe 'My fabulous sproc' do
-  ...
+...
 end
-```  
+```
