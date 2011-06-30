@@ -22,4 +22,4 @@ Next, check out sample file [`my_project\spec\sample_1.rb`](../blob/master/lib/s
 
 Also take a look at the SQL files generated in folder `my_project\debug\passed_examples`. Those are the actual T-SQL scripts Slacker generated and executed against your database.
 
->> See [[Slacker Tests]] for more information.
+> See [[Slacker Tests]] for more information.
