@@ -18,6 +18,4 @@ To run all the specifications located in a specific folder and all its sub-folde
 
     slacker spec/my_special_cases/**
 
-
-
 > See [[Slacker Tests]] for more information.
