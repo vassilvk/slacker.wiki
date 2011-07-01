@@ -89,3 +89,7 @@ rollback transaction;
 -- # ./spec/sample_1.rb:46:in `block (2 levels) in <top (required)>'
 -- *******************************************
 ```
+
+As you can see the script is wrapped in a transaction which is rolled back at the end, so you can safely load it and execute it in SQL Server Management Studio.  
+
+Since this is the exact script that Slacker executed against the database, running it in Management Studio will produce the same results as the ones Slacker got from the database so you can see exactly what went wrong.
