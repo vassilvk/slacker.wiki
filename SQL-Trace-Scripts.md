@@ -45,7 +45,7 @@ Executing `slacker` produces the following:
               got: 1 (using ==)
        # ./spec/sample_1.rb:46:in `block (2 levels) in <top (required)>'
 
-Assuming that this was the first failed example, the failure produced the following SQL trace script file - `debug/failed_examples/example_001.sql`:
+Assuming that this is the first failed example, the failure produces the following SQL trace script file - `debug/failed_examples/example_001.sql`:
 
 ```sql
 -- Example "My database contains a user table when one is created"
