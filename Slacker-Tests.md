@@ -162,7 +162,7 @@ select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
 select @x as [name];
 ```
 
-And here's one intermixed with Ruby:
+And here's one intermixed with Ruby (for now don't mind the `options` call below -- will cover that later):
 
 ```erb
     select * from customer
