@@ -34,6 +34,6 @@ If you are getting YAML-related errors after you modify database.yml, make sure 
 * __sql__ - Contains your SQL templates invoked by the specifications.  
 * __data__ - Contains CSV data files which represent data fixtures (seed data), expected resultsets and test matrices.
 * __lib__/__helpers__ - Optionally contains [[helper modules]].
-* __debug__ - Contains the SQL scripts generated as a result of a Slacker execution.  
+* __debug__ - Contains the [[SQL trace scripts]] generated as a result of a Slacker execution.  
 
 > See [[Slacker Tests]] for more information.
