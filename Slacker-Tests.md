@@ -129,6 +129,7 @@ For example, the following example makes sure that our database has a system obj
 describe 'My database' do
   it 'contains sysrowsetcolumns' do
     res = query("select * from sysobjects where xtype = 'S' and name = 'sysrowsetcolumns';")
+
     res.count.should == 1
     res[0][:name].should == 'sysrowsetcolumns';
   end
