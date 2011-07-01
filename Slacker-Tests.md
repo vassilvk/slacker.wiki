@@ -53,7 +53,7 @@ One can use `after(:each)` as a way to tear down the context, but as you will se
 
 When you execute `slacker`, it launches RSpec, bootstraps it with the Slacker environment and then executes the specifications.  
 
-The Slacker environment delivers a <a href="#slacker_dsl">Slacker DSL</a> to your specifications. It also  maintains the connection to the target database, the evaluation and execution of your SQL scripts as well as the logging of the T-SQL generated for each example.
+The Slacker environment delivers a <a href="#slacker_dsl">Slacker DSL</a> to your specifications. It also  maintains the connection to the target database, the evaluation and execution of your SQL scripts as well as the process of creating the [[SQL trace scripts]] generated for each example.
 
 Slacker executes each example in a separate T-SQL transaction which is rolled back after the example is complete.  
 
