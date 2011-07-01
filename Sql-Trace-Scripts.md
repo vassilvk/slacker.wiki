@@ -23,7 +23,7 @@ The above example invokes the following template `sysobject_with_params_2.sql.er
 ```erb
 <%# Query sysobjects by a dynamic criteria depending on the presence of parameters %>
 select * from sysobjects
-where 1 = 1
+  where 1 = 1
 <%= options[:xtype].nil? ? '' : " and xtype = '#{options[:xtype]}'" %>
 <%= options[:name].nil? ? '' : " and name = '#{options[:name]}'" %>;
 ```
