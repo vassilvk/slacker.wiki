@@ -97,7 +97,7 @@ For example, the above call will return something of the sort:
 ...]
 ```
 
-When a the script passed to `query` generates multiple resultsets, `query` returns an array of resultsets.
+When the script passed to `query` generates multiple resultsets, `query` returns an array of resultsets.
 
 For example:
 
