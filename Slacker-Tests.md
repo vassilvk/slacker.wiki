@@ -272,7 +272,7 @@ This generates an `INSERT` SQL statement with `UNION ALL` to combine the CSV dat
 
 Note that the column names of the CSV file must exist in the target table, otherwise you will get an error while Slacker executes the generated INSERT SQL script.
 
-`load_csv' can be used to load data from a CSV::Table object too.  
+`load_csv' can be used to load data from a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object too.  
 This is useful in case you need to modify the CSV data before loading it into the table:
 
 ```ruby
@@ -285,7 +285,7 @@ This is useful in case you need to modify the CSV data before loading it into th
 
 ### <a name="touch_csv">touch_csv</a>
 
-`touch_csv` is a data generator which helps you generate a CSV::Table object with an arbitrary number of records populated with data based on a template CSV file.
+`touch_csv` is a data generator which helps you generate a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object with an arbitrary number of records populated with data based on a template CSV file.
 
 The output of `touch_csv` can be passed to any of the other CSV methods such as `load_csv` and `match`.
 
@@ -307,7 +307,7 @@ We can call touch_csv to generate this CSV object for us:
   ...
 ```
 
-This will generate the following CSV::Table Object:
+This will generate the following [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object:
 
 ```ruby
 [{:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
@@ -362,7 +362,7 @@ If we wanted to generate a 3-record CSV object with predefined names and unique 
   ...
 ```
 
-This would generate the following CSV::Table object:
+This would generate the following [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object:
 
 ```ruby
 [{:name => 'Melissa', :age => '20', :attr1 => 'abc_1', :attr2 => 'xyz_1'},
@@ -373,7 +373,7 @@ This would generate the following CSV::Table object:
 `touch_csv` takes the third parameter as an indication that the values for the fields whose names are keys in that hash have to be generated. The value generation is performed by appending the index of the current record (starting at 1) to the value associated with the field's name in the third parameter passed to `touch_csv`.
 
 ### <a name="match">match</a>
-`match` is a custom Slacker matcher used to compare the resultset returned by the `query` method or a `sql` template with the contents of a CSV file or a CSV::Table object.  
+`match` is a custom Slacker matcher used to compare the resultset returned by the `query` method or a `sql` template with the contents of a CSV file or a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.  
 
 For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, if those results are in a tabular format, we could compare them with the expected data stored in a CSV file like this:
 
@@ -388,7 +388,7 @@ Slacker performs an exact match of the resultset with the contents of the CSV fi
     Failure/Error: sql.get_calculated_data.should match('expected_result.csv')
       Field "xyz", Record 12: Expected value "12.5", got "9.65"
 
-Of course `match` can be used with pre-loaded CSV::Table objects:
+Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) objects:
 ```ruby
   ...
     csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
