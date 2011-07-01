@@ -249,7 +249,7 @@ For example, if we had the following `data/my_data.csv` file:
   ...
 ```
 
-Method `csv` is useful when you need to load a CSV file and manipulate it before passing it to one of the other CSV related methods such as `load_csv` and `match`. 
+Method `csv` is useful when you need to load a CSV file in memory and manipulate it before passing it to one of the other CSV related methods such as `load_csv` and `match`. 
 
 
 ### <a name="load_csv">load_csv</a>
