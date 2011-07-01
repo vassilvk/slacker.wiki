@@ -63,7 +63,7 @@ The transaction of an example begins before executing the first `before(:each)` 
 
 This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker -- all changes performed by an example and its `before(:each)` and `after(:each)` blocks are automatically rolled back at the end of the example.
 
-## <a name="slacker_dsl">Slacker DSL (domain specific language)</a>
+## <a name="slacker_dsl">Slacker DSL</a>
 Slacker DSL is a collection of database-aware and Slacker project-specific methods available to your specification code.
 
 * <a href="#query">query</a>
