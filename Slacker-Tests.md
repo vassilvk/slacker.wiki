@@ -162,6 +162,14 @@ select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
 select @x as [name];
 ```
 
+And here's one intermixed with Ruby:
+
+```erb
+    select * from customer
+      where age > <%= options[:age_limit] %>
+        and first_name = '<%= options[:name] %>';
+```
+
 A SQL template stored in folder `sql` automatically appears as a method of the object returned by method `sql`.  
 For example, the above template could be invoked as follows:
 
