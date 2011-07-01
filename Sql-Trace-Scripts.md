@@ -27,3 +27,20 @@ select * from sysobjects
 <%= options[:xtype].nil? ? '' : " and xtype = '#{options[:xtype]}'" %>
 <%= options[:name].nil? ? '' : " and name = '#{options[:name]}'" %>;
 ```
+
+The example creates a table, then queries SQL Server's schema for that object by name, but then incorrectly expects to see __two__ objects with that name. Excerpt from the example above:
+
+```ruby
+  ...
+  query_result.count.should == 2
+  ...
+```
+
+This will make the example fail.  
+Executing `slacker` produces the following:
+
+    1) My database contains a user table when one is created
+       Failure/Error: query_result.count.should == 2
+         expected: 2
+              got: 1 (using ==)
+       # ./spec/sample_1.rb:46:in `block (2 levels) in <top (required)>'
