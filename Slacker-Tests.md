@@ -272,7 +272,7 @@ This generates an `INSERT` SQL statement with `UNION ALL` to combine the CSV dat
 
 Note that the column names of the CSV file must exist in the target table, otherwise you will get an error while Slacker executes the generated INSERT SQL script.
 
-`load_csv' can be used to load data from a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object too.  
+`load_csv` can be used to load data from a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object too.  
 This is useful in case you need to modify the CSV data before loading it into the table:
 
 ```ruby
