@@ -94,6 +94,6 @@ As you can see the script is wrapped in a transaction which is rolled back at th
 
 Since this is the exact script that Slacker executed against the database, running it in Management Studio will produce the same results as the ones Slacker got from the database so you can see exactly what went wrong.
 
-It is important to note that in case of a failure, the SQL trace script contains the SQL scripts up to the first expectation failure. This means that the results of the last statement in the script (prior to `rollback transaction`) is directly related to the failure.
+It is important to note that in case of a failure, the SQL trace script contains the SQL sub-scripts up to the first expectation failure. This means that the results of the last statement in the script (prior to `rollback transaction`) is directly related to the failure.
 
 In our example, the failure is caused by the fact that the last select statement in the SQL trace script returns only one record, while we expected to see two.
