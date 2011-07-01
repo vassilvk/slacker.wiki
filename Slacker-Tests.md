@@ -103,7 +103,8 @@ For example:
 
 ```ruby
 ...
-    res = query("select id, name from sysobjects where xtype = 'S'; select count(*) c from sysobjects;")
+    res = query("select id, name from sysobjects where xtype = 'S';
+                 select count(*) c from sysobjects;")
 ...
 ```
 
