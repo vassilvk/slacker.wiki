@@ -44,3 +44,48 @@ Executing `slacker` produces the following:
          expected: 2
               got: 1 (using ==)
        # ./spec/sample_1.rb:46:in `block (2 levels) in <top (required)>'
+
+Assuming that this was the first failed example, the failure produced the following SQL trace script file - `debug/failed_examples/example_001.sql`:
+
+```sql
+-- Example "My database contains a user table when one is created"
+-- C:/test/project/spec/sample_1.rb:39
+-- Executed at 2011-07-01 10:13:51 -0400
+
+-- Initiate the example script
+begin transaction;
+
+-- Set default options
+set textsize 2147483647;
+set language us_english;
+set dateformat mdy;
+set datefirst 7;
+set lock_timeout -1;
+set quoted_identifier on;
+set arithabort on;
+set ansi_null_dflt_on on;
+set ansi_warnings on;
+set ansi_padding on;
+set ansi_nulls on;
+set concat_null_yields_null on;
+
+
+-- query 'create table MyTable(id int, name varchar(100));'
+create table MyTable(id int, name varchar(100));
+
+-- query '/sample_1/sysobjects_with_params_2.sql.erb', options = {:xtype=>"U", :name=>"MyTable"}
+select * from sysobjects
+where 1 = 1
+ and xtype = 'U' and name = 'MyTable';
+
+-- Rollback the changes made by the example script
+rollback transaction;
+
+--               SLACKER RESULTS
+-- *******************************************
+-- Failure/Error: query_result.count.should == 2
+-- expected: 2
+--      got: 1 (using ==)
+-- # ./spec/sample_1.rb:46:in `block (2 levels) in <top (required)>'
+-- *******************************************
+```
