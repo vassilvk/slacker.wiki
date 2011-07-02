@@ -3,8 +3,6 @@ After Slacker is installed, you can create a new project by running:
 
     slacker_new project_name
 
-This will create a new project populated with some sample test specifications, sql templates and data files.
-
 A Slacker project has the following structure:
 
     project_name
