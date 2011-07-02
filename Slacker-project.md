@@ -25,7 +25,7 @@ A [YAML](http://en.wikipedia.org/wiki/Yaml) file which contains the information 
     user: my_user
     password: my_password
 
-At this point Slacker only supports SQL Server Authentication.  
+_Note_: At this point Slacker only supports SQL Server Authentication.  
 If you are getting YAML-related errors after you modify database.yml, make sure you've put a space between each property name and value.
 
 * __spec__ - Contains your [[Slacker tests]] (also known as specifications).
