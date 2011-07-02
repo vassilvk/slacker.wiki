@@ -4,7 +4,7 @@ To create a new [[Slacker project]], run the following command:
 
 This will create a new project directory `my_project`.
 
-Navigate to the new project directory and modify file `database.yml` to tell Slacker which database to connect to.
+Navigate to `./my_project` and modify `database.yml` to tell Slacker which database to connect to.
 
 Run Slacker:
 
