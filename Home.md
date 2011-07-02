@@ -6,7 +6,7 @@ describe 'Sproc Get_Customer' do
   it 'works as expected' do
     # Preload test data
     load_csv('customter_data.csv', 'dbo.Customer')
-    # Match sproc results against expected results
+    # Run Get_Customer and match results against expected results
     sql.get_customer(:name => 'John').should match('expected_result.csv')
   end
 end
