@@ -2,7 +2,7 @@
 Slacker is an RSpec-based framework for developing automated tests for SQL Server programmable objects such as stored procedures and scalar/table functions.
 
 ```ruby
-describe 'Sproc Get_Top_Customers' do
+describe 'Stored procedure Get_Top_Customers' do
   it 'works as expected' do
     # Preload test data
     load_csv('customter_seed_data.csv', 'dbo.Customer')
