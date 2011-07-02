@@ -6,7 +6,7 @@ describe 'Sproc Get_Top_Customers' do
   it 'works as expected' do
     # Preload test data
     load_csv('customter_seed_data.csv', 'dbo.Customer')
-    # Run Get_Top_Customers and match result against expected result
+    # Run stored procedure Get_Top_Customers and match result against expected result
     sql.get_top_customers(:count => 5).should match('expected_result.csv')
   end
 end
