@@ -6,8 +6,8 @@ describe 'Get_Top_Customers' do
   it 'ranks customers based "Avg Weighted Days to Pay" ranking method' do
     # Preload test data
     load_csv('customter_seed_data.csv', 'dbo.Customer')
-    # Run stored procedure Get_Top_Customers and match result against expected result
-    sql.get_top_customers(:count => 5).should match('expected_result.csv')
+    # Run stored procedure Get_Top_Customers and match resultset against expected results
+    sql.get_top_customers(:count => 5).should match('expected_results.csv')
   end
 end
 ```
