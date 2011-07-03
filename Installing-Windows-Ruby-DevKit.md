@@ -3,7 +3,7 @@
 * After the extract is complete, open up a Ruby command prompt and navigate to `C:\RubyDevKit`
 * Run the following commands:  
 ```
-C:\RubyDevKit> ruby dk.rb init
-C:\RubyDevKit> ruby dk.rb install
+ruby dk.rb init
+ruby dk.rb install
 ```
 If all went well, you should have the Windows Ruby DevKit setup for your Ruby environment.
