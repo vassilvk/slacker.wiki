@@ -8,4 +8,4 @@ ruby dk.rb install
 ```
 
 
-If all went well, you should have the Windows Ruby DevKit setup for your Ruby environment.
+If all went well, you should have the Windows Ruby DevKit set up for your Ruby environment.
