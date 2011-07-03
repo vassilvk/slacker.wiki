@@ -4,6 +4,7 @@
 * Run the following command:
 
     ruby dk.rb init
+
 * Then install the DevKit:
 
    ruby dk.rb install
