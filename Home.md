@@ -3,7 +3,7 @@ Slacker is a transacted RSpec-based framework for developing automated tests for
 
 ```ruby
 describe 'Get_Top_Customers' do
-  it 'works as expected' do
+  it 'ranks customers based "Avg Weighted Days to Pay" ranking method' do
     # Preload test data
     load_csv('customter_seed_data.csv', 'dbo.Customer')
     # Run stored procedure Get_Top_Customers and match result against expected result
