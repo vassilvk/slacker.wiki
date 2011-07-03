@@ -2,11 +2,8 @@
 
 ### Requirements
 
-* [Ruby 1.9.2](http://rubyinstaller.org/downloads/).
-
-Runs on Windows and Linux.  
-Supports SQL Server 2005 and 2008.
-
-_Note_: Before installing on Windows, you need to install the [Ruby Windows Development Kit](https://github.com/oneclick/rubyinstaller/wiki/Development-Kit).
+* Ruby 1.9.2 on Windows or Linux  
+_(for Windows use [RubyInstaller](http://rubyinstaller.org/downloads/) and the [Ruby Windows Development Kit](https://github.com/oneclick/rubyinstaller/wiki/Development-Kit))._
+* SQL Server 2005 or 2008
 
 > See [[Quick Start]] to get started with Slacker.
