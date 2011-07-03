@@ -2,7 +2,7 @@
 
 ### Requirements
 
-* Ruby 1.9.2.
+* [Ruby 1.9.2](http://rubyinstaller.org/downloads/).
 
 Runs on Windows and Linux.  
 Supports SQL Server 2005 and 2008.
