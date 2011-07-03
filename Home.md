@@ -7,7 +7,7 @@ describe 'Get_Top_Customers' do
     # Preload test data
     load_csv('customter_seed_data.csv', 'dbo.Customer')
     # Run stored procedure Get_Top_Customers and match resultset against expected results
-    sql.get_top_customers(:count => 5).should match('expected_results.csv')
+    sql.get_top_customers(:limit => 5).should match('expected_results.csv')
   end
 end
 ```
