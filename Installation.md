@@ -5,7 +5,7 @@ _(for Windows use [RubyInstaller](http://rubyinstaller.org/downloads/) and the [
 * SQL Server 2005 or 2008
 
 ### Installation
-To install Slacker, open up a Ruby command line prompt and type:
+Open up a Ruby command prompt and type:
 
     gem install slacker
 
