@@ -8,9 +8,4 @@ ruby dk.rb init
 ruby dk.rb install
 ```
 
-```
-ruby dk.rb install
-```
-
-
 If all went well, you should have the Windows Ruby DevKit set up for your Ruby environment.
