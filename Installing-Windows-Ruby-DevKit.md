@@ -4,6 +4,7 @@
 * Run the following commands:  
 ```
 ruby dk.rb init
+
 ruby dk.rb install
 ```
 
