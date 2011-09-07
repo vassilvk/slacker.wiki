@@ -3,9 +3,8 @@
 * After the extract is complete, open up a Ruby command prompt and navigate to `C:\RubyDevKit`.
 * Run the following commands:  
 ```
-ruby dk.rb init
-
-ruby dk.rb install
+    ruby dk.rb init
+    ruby dk.rb install
 ```
 
 
