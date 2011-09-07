@@ -4,6 +4,7 @@ As such, a Slacker test is essentially an RSpec specification (with a twist - ke
 All specifications (or tests) are located in the `spec` sub-folder of a [[Slacker project]]. A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
 
 For example:
+
 ```ruby
 # spec/my_nifty_sproc_spec.rb
 
