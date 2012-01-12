@@ -434,3 +434,12 @@ end
 ```
 
 See [[Helper Modules]] to learn how to share functionality across specifications.
+
+## <a name="slacker_project_access">Slacker Project Folder Access</a>
+To access files in the currently running Slacker project from within a Slacker test, you can use the following method:
+
+```ruby
+Slacker.configuration.expand_path('relative_path')
+```
+
+This will expand the 'relative_path' to an absolute path based on the Slacker's project folder.
