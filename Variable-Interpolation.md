@@ -37,4 +37,6 @@ select @x as x;
 select name from dbo.Customer where age > @x;
 ```
 
+Note that we switched to using an instance variable instead of a local variable. This is important, because Slacker's SQL execution engine will be looking for an instance variable @x when running the query with the interpolation %{@x}.
+
 The above code is now not a snapshot of the previous execution but a live code which will always fetch the same results as the example code itself.
