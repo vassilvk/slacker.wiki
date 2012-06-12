@@ -19,6 +19,7 @@ end
 * [[Slacker Tests]]
 * [[Helper Modules]]
 * [[SQL Trace Scripts]]
+* [[Variable Interpolation]]
 
 > [Slacker's Mailing List](https://groups.google.com/forum/#!forum/ruby_slacker)
 
