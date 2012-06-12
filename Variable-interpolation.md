@@ -1,1 +1,1 @@
-## TODO - Describe SQL - RSpec instance variable interpolation
+# TODO - Describe SQL - RSpec instance variable interpolation
