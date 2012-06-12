@@ -3,3 +3,4 @@ For example, if we had a local example variable "x" with value 36, if we wanted 
 ```ruby
 x = 36
 query "select name from dbo.Customer where age > #{x}"
+```
