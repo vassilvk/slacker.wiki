@@ -37,4 +37,4 @@ select @x as x;
 select name from dbo.Customer where age > @x;
 ```
 
-The above code is now not a snapshot of the previous execution but a live code which will fetch the same results as the example code itself.
+The above code is now not a snapshot of the previous execution but a live code which will always fetch the same results as the example code itself.
