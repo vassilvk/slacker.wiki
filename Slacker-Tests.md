@@ -1,4 +1,4 @@
-Slacker is based on [RSpec](https://github.com/rspec/rspec) - the de facto BDD framework for Ruby.  
+Slacker is based on [RSpec](https://github.com/rspec/rspec) - one of the most popular BDD frameworks for Ruby.  
 As such, a Slacker test is essentially an RSpec specification (with a twist - keep reading).
 
 All specifications (or tests) are located in the `spec` sub-folder of a [[Slacker project]]. A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
