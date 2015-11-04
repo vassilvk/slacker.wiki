@@ -73,9 +73,6 @@ Slacker DSL is a collection of database-aware and Slacker project-specific metho
 * <a href="#load_csv">load_csv</a>
 * <a href="#touch_csv">touch_csv</a>
 * <a href="#match">match</a>
-* <a href="#match">sproc</a>
-* <a href="#match">s_func</a>
-* <a href="#match">t_func</a>
 
 ### <a name="query">query</a>
 Use `query` to execute a T-SQL script of one or more statements against the target database.  
@@ -411,30 +408,6 @@ Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.o
     sql.get_calculated_data.should match(csv_obj)
   ...
 ```
-
-### <a name="match">sproc</a>
-`sproc` is a method which executes a stored procedure.
-
-```ruby
-  sproc 'dbo.My_Stored_Procedure'
-```
-
-Parameters are passed in the form of a hash:
-
-```ruby
-  sproc 'dbo.My_Stored_Procedure',
-    :param1 => 'Hello',
-    :param2 => 24
-```
-
-
-If a block is passed to the  and passes the collection of resultsets to the 
-
-### <a name="match">s_func</a>
-TODO
-
-### <a name="match">t_func</a>
-TODO
 
 ## Common Methods
 Very often two or more examples in a specification share the same functionality. If you see that you are typing the same code over and over again in different examples, you can factor that code out in a method like this:
