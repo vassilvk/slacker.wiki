@@ -413,7 +413,22 @@ Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.o
 ```
 
 ### <a name="match">sproc</a>
-TODO
+`sproc` is a method which executes a stored procedure.
+
+```ruby
+  sproc 'dbo.My_Stored_Procedure'
+```
+
+Parameters are passed in the form of a hash:
+
+```ruby
+  sproc 'dbo.My_Stored_Procedure',
+    :param1 => 'Hello',
+    :param2 => 24
+```
+
+
+If a block is passed to the  and passes the collection of resultsets to the 
 
 ### <a name="match">s_func</a>
 TODO
