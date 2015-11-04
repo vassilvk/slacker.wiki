@@ -73,6 +73,9 @@ Slacker DSL is a collection of database-aware and Slacker project-specific metho
 * <a href="#load_csv">load_csv</a>
 * <a href="#touch_csv">touch_csv</a>
 * <a href="#match">match</a>
+* <a href="#match">sproc</a>
+* <a href="#match">s_func</a>
+* <a href="#match">t_func</a>
 
 ### <a name="query">query</a>
 Use `query` to execute a T-SQL script of one or more statements against the target database.  
@@ -409,6 +412,15 @@ Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.o
   ...
 ```
 
+### <a name="match">sproc</a>
+TODO
+
+### <a name="match">s_func</a>
+TODO
+
+### <a name="match">t_func</a>
+TODO
+
 ## Common Methods
 Very often two or more examples in a specification share the same functionality. If you see that you are typing the same code over and over again in different examples, you can factor that code out in a method like this:
 
@@ -432,6 +444,8 @@ describe 'XYZ' do
   end
 end
 ```
+
+
 
 See [[Helper Modules]] to learn how to share functionality across specifications.
 
