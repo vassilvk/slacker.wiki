@@ -16,6 +16,6 @@ Run all the specifications located in a specific folder and all its sub-folders:
 
 Run all the specifications located in all sub-folders with color output:
 
-    slacker -c ./spec/**/**
+    slacker -c ./spec/*/*
 
 > See [[Slacker Tests]] for more information.
