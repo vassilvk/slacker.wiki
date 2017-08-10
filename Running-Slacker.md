@@ -12,7 +12,7 @@ Use wild-cards to filter files by name:
 
 Run all the specifications located in a specific folder and all its sub-folders:
 
-    slacker spec/my_special_cases/**
+    slacker spec/my_special_cases/**/*
 
 Run all the specifications located in all sub-folders with color output:
 
