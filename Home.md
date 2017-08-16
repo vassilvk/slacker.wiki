@@ -1,5 +1,5 @@
 <h1>Slacker</h1>
-Slacker is a transacted RSpec-based framework for developing automated tests for SQL Server 2005-2016 programmable objects such as stored procedures, scalar/table functions, triggers, etc.
+Slacker is a transacted RSpec-based framework for developing automated tests for SQL Server 2005-2017 programmable objects such as stored procedures, scalar/table functions, triggers, etc.
 
 ```ruby
 describe 'Get_Top_Customers' do
