@@ -36,4 +36,28 @@ If you are getting YAML-related errors after you modify database.yml, make sure 
 * __lib__/__helpers__ - Optionally contains [[helper modules]].
 * __debug__ - Contains the [[SQL trace scripts]] generated as a result of a Slacker execution.  
 
-> See [[Slacker Tests]] for more information.
+### ODBC vs TDS
+Originally slacker connected to SQL Server using driver `ruby-odbc`. As of version 1.0.16, support was added for the more robust cross-platform TDS protocol via driver `tiny_tds`.
+If you plan on running Slacker on Linux, MacOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
+
+##### ODBC Setup
+* Make sure named pipes are enabled for the SQL Server instance.
+* Set `driver` to `odbc`.
+* When targeting a named instance set `server` to the full name of the instance - for example `my-host\mssql2014`.
+* Configuration setting `port` is ignored.
+
+##### TDS Setup
+* Make sure TCP/IP protocol is enabled for the SQL Server instance.
+* Set `driver` to `tiny_tds`.
+* Set `server` to point at the host of SQL Server.
+* In case of a named instance _do not use the instance name_. Use a combination of `server` (IP address or name of SQL Server host) and `port` (the port the named instance is listening on).
+
+To find the TCP/IP port your server is listening on, run the following against `master`:
+
+```sql
+SELECT DISTINCT 
+    local_tcp_port 
+FROM sys.dm_exec_connections 
+WHERE local_tcp_port IS NOT NULL 
+```
+> Also see [Configure a Server to Listen on a Specific TCP Port](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port).
