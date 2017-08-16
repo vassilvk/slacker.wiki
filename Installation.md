@@ -1,16 +1,68 @@
-### Requirements
+## Requirements
 
-* 64-bit Ruby 2.x on Windows or Linux;<br/>
-  Slacker has been tested with versions 2.1.7, 2.2.3 and 2.3.3.<br/>
-  _(for Windows use [RubyInstaller](http://rubyinstaller.org/downloads/) and the [Ruby Windows Development Kit](Installing-Windows-Ruby-DevKit))._
+* 64-bit Ruby 2.x on Windows, Linux or MacOS.
+* SQL Server 2008 - 2016.
 
-_**Note that slacker 1.0.16 and later requires 64-bit Ruby on Windows**._
 
-* SQL Server 2005, 2008, 2012, 2014 or 2016
+## Windows
+* Download and install 64-bit Ruby 2.x using [RubyInstaller](http://rubyinstaller.org/downloads/).
+* [Install Ruby Windows Development Kit](Installing-Windows-Ruby-DevKit))._
+* Open up a PowerShell command prompt and run:
 
-### Installation
-Open up a command prompt and type:
+```powershell
+gem install slacker
+```
 
-    gem install slacker
+## Linux (Ubuntu ~>16.0.4)
+
+The following script is based on [these instructions](https://www.microsoft.com/en-us/sql-server/developer-get-started/ruby/ubuntu/).
+
+```bash
+sudo apt-get update
+sudo apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
+sudo apt-get install git
+
+cd
+git clone https://github.com/rbenv/rbenv.git ~/.rbenv
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+exec $SHELL
+git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
+echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bashrc
+exec $SHELL
+
+rbenv install 2.4.0
+rbenv global 2.4.0
+ruby -v
+
+wget ftp://ftp.freetds.org/pub/freetds/stable/freetds-1.00.27.tar.gz
+tar -xzf freetds-1.00.27.tar.gz
+cd freetds-1.00.27
+./configure --prefix=/usr/local --with-tdsver=7.3
+make
+make install
+
+gem install slacker
+```
+
+## macOS
+The following script is based on [these instructions](https://www.microsoft.com/en-us/sql-server/developer-get-started/ruby/mac/).
+
+```bash
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+brew update
+brew install rbenv ruby-build
+echo 'if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi' >> ~/.bash_profile
+source ~/.bash_profile
+
+rbenv install 2.4.0
+rbenv global 2.4.0
+ruby -v
+
+brew install FreeTDS
+
+gem install slacker
+
+```
 
 > See [[Quick Start]] to get started with Slacker.
