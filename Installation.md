@@ -5,7 +5,7 @@
 
 
 ## Windows
-* Download and install 64-bit Ruby 2.3.x using [RubyInstaller](http://rubyinstaller.org/downloads/). **Note**: `ruby-odbc` fails to compile on Ruby 2.4.x - it is recommended to use a Ruby version earlier than 2.4 when running slacker on Windows.
+* Download and install 64-bit Ruby 2.3.x using [RubyInstaller](http://rubyinstaller.org/downloads/). <br/> **Note**: `ruby-odbc` fails to compile on Ruby 2.4.x - it is recommended to use a Ruby version earlier than 2.4 when running slacker on Windows.
 * [Install Ruby Windows Development Kit](Installing-Windows-Ruby-DevKit).
 * Open up a PowerShell command prompt and run:
 
