@@ -57,6 +57,6 @@ To find the TCP/IP port your server is listening on, run the following against `
 SELECT DISTINCT 
     local_tcp_port 
 FROM sys.dm_exec_connections 
-WHERE local_tcp_port IS NOT NULL 
+WHERE local_tcp_port IS NOT NULL;
 ```
 > Also see [Configure a Server to Listen on a Specific TCP Port](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port).
