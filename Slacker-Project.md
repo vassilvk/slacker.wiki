@@ -59,4 +59,4 @@ SELECT DISTINCT
 FROM sys.dm_exec_connections 
 WHERE local_tcp_port IS NOT NULL;
 ```
-> Also see [Configure a Server to Listen on a Specific TCP Port](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port).
+> Also see [Configure SQL Server Instance to Listen on a Specific TCP Port](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-a-server-to-listen-on-a-specific-tcp-port).
