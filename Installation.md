@@ -5,7 +5,7 @@
 
 
 ## Windows
-* Download and install 64-bit Ruby 2.x using [RubyInstaller](http://rubyinstaller.org/downloads/).
+* Download and install 64-bit Ruby 2.3.x using [RubyInstaller](http://rubyinstaller.org/downloads/).
 * [Install Ruby Windows Development Kit](Installing-Windows-Ruby-DevKit).
 * Open up a PowerShell command prompt and run:
 
