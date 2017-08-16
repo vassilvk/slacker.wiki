@@ -44,7 +44,6 @@ If you plan on running Slacker on Linux, MacOS and Windows, it is highly recomme
 * Make sure named pipes are enabled for the SQL Server instance.
 * Set `driver` to `odbc`.
 * When targeting a named instance set `server` to the full name of the instance - for example `my-host\mssql2014`.
-* Configuration setting `port` is ignored.
 
 ##### TDS Setup
 * Make sure TCP/IP protocol is enabled for the SQL Server instance.
