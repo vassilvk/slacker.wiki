@@ -20,7 +20,9 @@ A Slacker project has the following structure:
 
 A [YAML](http://en.wikipedia.org/wiki/Yaml) file which contains the information about a connection to a database:
 
+    driver: tiny_tds # Optional - tiny_tds or odbc; Defaults to odbc.
     server: my_server
+    port: 1433 # Optional and valid only for tiny_tds driver; Defaults to 1433.
     database: my_database
     user: my_user
     password: my_password
