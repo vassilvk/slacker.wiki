@@ -41,12 +41,12 @@ Originally slacker connected to SQL Server using driver `ruby-odbc`. As of versi
 If you plan on running Slacker on Linux, MacOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
 
 ##### ODBC Setup
-* Make sure named pipes are enabled for the SQL Server instance.
+* Make sure that named pipes are enabled for the SQL Server instance.
 * Set `driver` to `odbc`.
 * When targeting a named instance set `server` to the full instance name - for example `my-host\mssql2014`.
 
 ##### TDS Setup
-* Make sure TCP/IP protocol is enabled for the SQL Server instance.
+* Make sure that TCP/IP protocol is enabled for the SQL Server instance.
 * Set `driver` to `tiny_tds`.
 * Set `server` to point at the host of SQL Server (not the full instance name).
 * In case of a named instance _do not use the full instance name_.<br/> Use a combination of `server` (IP address or name of SQL Server host) and `port` (the port the named instance is listening on).
