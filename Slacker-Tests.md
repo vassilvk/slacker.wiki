@@ -10,6 +10,7 @@ For example:
 
 # Example group
 describe 'my_nifty_sproc' do
+
   # First example
   it 'does miracles with numbers' do
     # Example code goes here
@@ -20,6 +21,7 @@ describe 'my_nifty_sproc' do
     # Example code goes here
   end
   ...
+
 end
 ```
 
@@ -34,6 +36,7 @@ Just like any regular RSpec specification, a Slacker spec can have a common cont
 
 # Example group
 describe 'my_nifty_sproc' do
+
   before(:each) do
     # Setup code goes here
     # This code will be executed before each example in the group
@@ -79,9 +82,11 @@ Use `query` to execute a T-SQL script of one or more statements against the targ
 
 ```ruby
 describe 'My database' do
+
   it 'contains system objects' do
     res = query("select id, name from sysobjects where xtype = 'S';")
   end
+
 end
 ```
 
@@ -128,12 +133,14 @@ For example, the following example makes sure that our database has a system obj
 
 ```ruby
 describe 'My database' do
+
   it 'contains sysrowsetcolumns' do
     res = query("select * from sysobjects where xtype = 'S' and name = 'sysrowsetcolumns';")
 
     res.count.should == 1
     res[0][:name].should == 'sysrowsetcolumns';
   end
+
 end
 ```
 
@@ -414,6 +421,7 @@ Very often two or more examples in a specification share the same functionality.
 
 ```ruby
 describe 'XYZ' do
+
   def my_common_method(param1, param2)
     # Common code
     ...
@@ -430,6 +438,7 @@ describe 'XYZ' do
     my_common_method('bbc', 'nbc')
     ...
   end
+
 end
 ```
 
