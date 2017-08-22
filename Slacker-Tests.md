@@ -27,7 +27,7 @@ If you are not familiar with the basic RSpec specification structure, please [ta
 
 __Context Setup__
 
-Just like in any regular RSpec specification, a Slacker spec can have a common context setup through `before(:each)`:
+Just like any regular RSpec specification, a Slacker spec can have a common context setup through `before(:each)`:
 
 ```ruby
 # spec/my_nifty_sproc_spec.rb
