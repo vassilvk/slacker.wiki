@@ -471,7 +471,7 @@ For example:
   expect(result).to be == 12
 ```
 
-### <a name="t_func">s_func</a>
+### <a name="t_func">t_func</a>
 
 `t_func` invokes a table function with an arbitrary set of parameters and puts the result of the call in the resultset.
 
