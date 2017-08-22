@@ -424,7 +424,7 @@ Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.o
   ...
 ```
 
-### <a name="sproc">match</a>
+### <a name="sproc">sproc</a>
 `sproc` is a helper method which makes it easy to call and test stored procedures without having to create parameterized
 SQL templates.
 
