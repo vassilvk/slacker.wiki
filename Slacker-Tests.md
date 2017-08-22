@@ -424,6 +424,73 @@ Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.o
   ...
 ```
 
+### <a name="sproc">match</a>
+`sproc` is a helper method which makes it easy to call and test stored procedures without having to create parameterized
+SQL templates.
+
+```ruby
+  ...
+    result = sproc('dbo.My_Sproc', :param1 => 12, :param2 => 'Hello')
+    expect(result).to match('expected_result.csv')
+  ...
+```
+
+The method takes three parameters - a stored procedure name, an optional hash of input parameters and an optional hash
+of output parameters.
+
+When invoking a stored procedure with output parameters, the helper method will produce SQL script which declares variables
+which will be populated with the output values.
+
+The script will then perform a `select` with the names of the variables as columns.
+
+For example:
+
+```ruby
+  ...
+    result = sproc('xp_sprintf',
+      # Input parameters.
+      {
+        :format => 'Hello %s',
+        :argument1 => 'Marry'
+      },
+      # Output parameters.
+      {
+        :string => 'varchar(100)'
+      })[0][:string]
+
+    expect(result).to be == 'Hello Marry'
+  ...
+```
+
+This call will declare variable `@string` of type `varchar(100)` and will pass it as the `output` value to parameter named `@string`.
+It will then perform `select string = @string` and will return this as the result of calling `sproc`.
+
+If for some reason you want to name the receiving variable with a name different from the sproc parameter, instead of
+passing an output parameter hash like `{:param_name => 'type'}` you can pass an output parameter hash in the form of
+`{:param_name => {:var_name => 'type'}}`:
+
+```ruby
+  ...
+    result = sproc('xp_sprintf',
+      # Input parameters.
+      {
+        :format => 'Hello %s',
+        :argument1 => 'John'
+      },
+      # Output parameters.
+      {
+        :string => {:my_output_var => 'varchar(100)'}
+      })[0][:my_output_var]
+
+    expect(result).to be == 'Hello John'
+  ...
+```
+
+This will generate a SQL script which declares variable `@my_output_var` of type `varchar(100)` and passes it to the output
+parameter `@string`.
+
+
+
 ## Common Methods
 Very often two or more examples in a specification share the same functionality. If you see that you are typing the same code over and over again in different examples, you can factor that code out in a method like this:
 
