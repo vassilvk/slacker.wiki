@@ -20,6 +20,7 @@ describe 'my_nifty_sproc' do
   it 'puts some system sprocs to shame' do
     # Example code goes here
   end
+  
   ...
 
 end
@@ -116,10 +117,12 @@ When the script passed to `query` generates multiple resultsets, `query` returns
 For example:
 
 ```ruby
-...
-    res = query("select id, name from sysobjects where xtype = 'S';
-                 select count(*) c from sysobjects;")
-...
+  ...
+
+  res = query("select id, name from sysobjects where xtype = 'S';
+               select count(*) c from sysobjects;")
+
+  ...
 ```
 
 returns...
@@ -156,13 +159,15 @@ end
 If a block is passed to `query`, it yields this block and passes the results to it as a block parameter:
 
 ```ruby
-...
-query "select id, name from sysobjects where xtype = 'S' order by name asc;" do |res|
-  expect(res.count).to be == 41
-  expect(res[0][:name]).to be == 'sysallocunits'
-  expect(res[1][:name]).to be == 'sysasymkeys'
-end
-...
+  ...
+
+  query "select id, name from sysobjects where xtype = 'S' order by name asc;" do |res|
+    expect(res.count).to be == 41
+    expect(res[0][:name]).to be == 'sysallocunits'
+    expect(res[1][:name]).to be == 'sysasymkeys'
+  end
+
+  ...
 ```
 
 ### <a name="sql">sql</a>
@@ -190,19 +195,23 @@ A SQL template stored in folder `sql` automatically appears as a method of the o
 For example, the above template could be invoked as follows:
 
 ```ruby
-...
-    res = sql.get_top_sys_object
-...
+  ...
+
+  res = sql.get_top_sys_object
+
+  ...
 ```
 
 ...or like this:
 
 ```ruby
-...
-    sql.get_top_sys_object do |res|
-      ...
-    end
-...
+  ...
+
+  sql.get_top_sys_object do |res|
+    ...
+  end
+
+  ...
 ```
 
 The object returned by `sql` strictly follows the structure of your `sql` folder.  
@@ -223,12 +232,14 @@ For example, if the contents of your `sql` folder looked like this:
 ...the above four templates could be invoked as follows:
 
 ```ruby
-...
-    sql.template_x
-    sql.common_templates.template_y
-    sql.common_templates.template_z
-    sql.special_templates.template_x
-...
+  ...
+
+  sql.template_x
+  sql.common_templates.template_y
+  sql.common_templates.template_z
+  sql.special_templates.template_x
+
+  ...
 ```
 
 __SQL Template Parameters__
@@ -239,7 +250,9 @@ For example, if we called a template like this:
 
 ```ruby
   ...
+
   res = sql.template_name(:age_limit => 17, :name => 'John')
+
   ...
 ```
 
@@ -273,7 +286,9 @@ For example, if we had the following `data/my_data.csv` file:
 
 ```ruby
   ...
-    my_csv = csv('my_data.csv')
+
+  my_csv = csv('my_data.csv')
+
   ...
 ```
 
@@ -292,7 +307,9 @@ We can load it into table `dbo.MyCustomer` from within a Slacker specification:
 
 ```ruby
   ...
-    load_csv('my_data.csv', 'dbo.MyCustomer')
+
+  load_csv('my_data.csv', 'dbo.MyCustomer')
+
   ...
 ```
 
@@ -305,9 +322,11 @@ This is useful in case you need to modify the CSV data before loading it into th
 
 ```ruby
   ...
-    my_csv_obj = csv('my_data.csv')
-    my_csv_obj[0][:name] = 'Peter' # Replace John with Peter
-    load_csv(my_csv_obj, 'dbo.MyCustomer')
+
+  my_csv_obj = csv('my_data.csv')
+  my_csv_obj[0][:name] = 'Peter' # Replace John with Peter
+  load_csv(my_csv_obj, 'dbo.MyCustomer')
+
   ...
 ```
 
@@ -327,11 +346,13 @@ We can call touch_csv to generate this CSV object for us:
 
 ```ruby
   ...
-   csv_obj = touch_csv('one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
-                                                 {:name => 'Ethan'},
-                                                 {:name => 'Hunter'},
-                                                 {:name => 'Kyle', :age => '23'},
-                                                 {:name => 'Jennifer'}])
+
+ csv_obj = touch_csv('one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
+                                               {:name => 'Ethan'},
+                                               {:name => 'Hunter'},
+                                               {:name => 'Kyle', :age => '23'},
+                                               {:name => 'Jennifer'}])
+
   ...
 ```
 
@@ -351,7 +372,9 @@ If you need to modify only the first record of a CSV file, you can simply pass a
 
 ```ruby
   ...
-   csv_obj = touch_csv('one_good_customer.csv', {:name => 'Melissa', :age => '13'})
+
+  csv_obj = touch_csv('one_good_customer.csv', {:name => 'Melissa', :age => '13'})
+
   ...
 ```
 
@@ -359,7 +382,9 @@ If you need to modify only the first record of a CSV file, you can simply pass a
 
 ```ruby
   ...
-   csv_obj = touch_csv('one_good_customer.csv', :name => 'Melissa', :age => '13')
+
+  csv_obj = touch_csv('one_good_customer.csv', :name => 'Melissa', :age => '13')
+  
   ...
 ```
 
@@ -368,9 +393,13 @@ If you need to modify only the first record of a CSV file, you can simply pass a
 
 ```ruby
   ...
-   csv_obj1 = csv('my_data.csv')
-   ...
-   csv_obj2 = touch_csv(csv_obj1, :x => 'xyz')
+  
+  csv_obj1 = csv('my_data.csv')
+  
+  ...
+  
+  csv_obj2 = touch_csv(csv_obj1, :x => 'xyz')
+  
   ...
 ```
 
@@ -384,9 +413,11 @@ If we wanted to generate a 3-record CSV object with predefined names and unique 
 
 ```ruby
   ...
-   csv_obj = touch_csv('one_good_customer.csv',
-                         [{:name => 'Melissa'}, {:name => 'Ethan'}, {:name => 'Hunter'}],
-                         {:attr1 => 'abc_', :attr2 => 'xyz_'})
+
+  csv_obj = touch_csv('one_good_customer.csv',
+                     [{:name => 'Melissa'}, {:name => 'Ethan'}, {:name => 'Hunter'}],
+                     {:attr1 => 'abc_', :attr2 => 'xyz_'})
+
   ...
 ```
 
@@ -407,7 +438,9 @@ For example, if we loaded data into a table through a complex stored procedure a
 
 ```ruby
   ...
-    expect(sql.get_calculated_data).to match('expected_result.csv')
+
+  expect(sql.get_calculated_data).to match('expected_result.csv')
+
   ...
 ```
 
@@ -419,8 +452,10 @@ Slacker performs an exact match of the resultset with the contents of the CSV fi
 Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) objects:
 ```ruby
   ...
-    csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
-    expect(sql.get_calculated_data).to match(csv_obj)
+
+  csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
+  expect(sql.get_calculated_data).to match(csv_obj)
+
   ...
 ```
 
@@ -430,8 +465,10 @@ SQL templates.
 
 ```ruby
   ...
-    result = sproc('dbo.My_Sproc', :param1 => 12, :param2 => 'Hello')
-    expect(result).to match('expected_result.csv')
+
+  result = sproc('dbo.My_Sproc', :param1 => 12, :param2 => 'Hello')
+  expect(result).to match('expected_result.csv')
+
   ...
 ```
 
@@ -447,19 +484,21 @@ For example:
 
 ```ruby
   ...
-    result = sproc('xp_sprintf',
-      # Input parameters.
-      {
-        :format => 'Hello %s',
-        :argument1 => 'Marry'
-      },
-      # Output parameters.
-      {
-        :string => 'varchar(100)'
-      }
-    )[0][:string]
 
-    expect(result).to be == 'Hello Marry'
+  result = sproc('xp_sprintf',
+    # Input parameters.
+    {
+      :format => 'Hello %s',
+      :argument1 => 'Marry'
+    },
+    # Output parameters.
+    {
+      :string => 'varchar(100)'
+    }
+  )[0][:string]
+
+  expect(result).to be == 'Hello Marry'
+
   ...
 ```
 
@@ -472,19 +511,21 @@ passing an output parameter hash like `{:param_name => 'type'}` you can pass an 
 
 ```ruby
   ...
-    result = sproc('xp_sprintf',
-      # Input parameters.
-      {
-        :format => 'Hello %s',
-        :argument1 => 'John'
-      },
-      # Output parameters.
-      {
-        :string => {:my_output_var => 'varchar(100)'}
-      }
-    )[0][:my_output_var]
 
-    expect(result).to be == 'Hello John'
+  result = sproc('xp_sprintf',
+    # Input parameters.
+    {
+      :format => 'Hello %s',
+      :argument1 => 'John'
+    },
+    # Output parameters.
+    {
+      :string => {:my_output_var => 'varchar(100)'}
+    }
+  )[0][:my_output_var]
+
+  expect(result).to be == 'Hello John'
+
   ...
 ```
 
@@ -499,9 +540,77 @@ For example:
 
 ```ruby
   ...
-    result = s_func('COALESCE', nil, 12, nil, 24)
-    expect(result).to be == 12
+
+  result = s_func('COALESCE', nil, 12, nil, 24)
+  expect(result).to be == 12
+
   ...
+```
+
+### <a name="t_func">s_func</a>
+
+`t_func` invokes a table function with an arbitrary set of parameters and puts the result of the call in the resultset.
+
+For example:
+
+```ruby
+  ...
+
+  expect(t_func('dbo.tf_Fibonacci', 1000000)).to match('helper_method_examples/fibonacci_1.csv')
+
+  result = t_func('dbo.tf_My_Function', 'param_1_value', 12, 102.32)
+  expect(result).to be == 12
+
+  ...
+```
+
+### Table-Valued Parameters
+
+Table valued parameters can be passed to `sproc` and `t_func` through the use of helper class `TableVariable`.
+
+Here's an example.
+
+Let's say that we have a user-defined table type:
+
+```sql
+  create type dbo.NumberTable as table
+  (
+    number int
+  );
+
+```
+
+And let's say that we had a table function with the following signature:
+
+```sql
+  create function dbo.tf_MultiplyNumbers
+  (
+    @numbers dbo.NumberTable readonly,
+    @multiplier int
+  )
+  ...
+
+```
+
+We could call it by passing a table-valued variable like this:
+
+```ruby
+  ...
+
+  # Declare a table-valued variable by passing its name, type, columns to populate
+  # and record values.
+  @my_table_variable = TableVariable.new(
+    '@my_table_variable',
+    'dbo.NumberTable',
+    ['number'],
+    [[1], [2], [3]]
+  )
+
+  result = t_func('dbo.tf_MultiplyNumbers', @my_table_variable, 24)
+
+  ...
+
+
 ```
 
 
@@ -509,26 +618,26 @@ For example:
 Very often two or more examples in a specification share the same functionality. If you see that you are typing the same code over and over again in different examples, you can factor that code out in a method like this:
 
 ```ruby
-describe 'XYZ' do
+  describe 'XYZ' do
 
-  def my_common_method(param1, param2)
-    # Common code
-    ...
+    def my_common_method(param1, param2)
+      # Common code
+      ...
+    end
+
+    it 'should work as expected with abc and xyz' do
+      ...
+      my_common_method('abc', 'xyz')
+      ...
+    end
+
+    it 'should work as expected with bbc and nbc' do
+      ...
+      my_common_method('bbc', 'nbc')
+      ...
+    end
+
   end
-
-  it 'should work as expected with abc and xyz' do
-    ...
-    my_common_method('abc', 'xyz')
-    ...
-  end
-
-  it 'should work as expected with bbc and nbc' do
-    ...
-    my_common_method('bbc', 'nbc')
-    ...
-  end
-
-end
 ```
 
 
