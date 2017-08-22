@@ -9,7 +9,7 @@ describe 'Get_Top_Customers' do
     # Load test data into table dbo.Customer.
     load_csv('customter_seed_data.csv', 'dbo.Customer')
 
-    # Run stored procedure dbo.Get_Top_Customers and match resultset against expected results.
+    # Run stored procedure Get_Top_Customers and match resultset against expected results.
     expect(sproc 'dbo.Get_Top_Customers', :limit => 5).to match('expected_results.csv')
 
   end
