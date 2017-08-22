@@ -438,10 +438,9 @@ SQL templates.
 The method takes three parameters - a stored procedure name, an optional hash of input parameters and an optional hash
 of output parameters.
 
-When invoking a stored procedure with output parameters, the helper method will produce SQL script which declares variables
-which will be populated with the output values.
+When invoking a stored procedure with output parameters, the helper method will produce SQL script which declares variables populated with the output parameter values.
 
-The script will then perform a `select` with the names of the variables as columns.
+The script will then perform a `select` statement and put those variables in the last resultset of the script execution.
 
 For example:
 
@@ -456,7 +455,8 @@ For example:
       # Output parameters.
       {
         :string => 'varchar(100)'
-      })[0][:string]
+      }
+    )[0][:string]
 
     expect(result).to be == 'Hello Marry'
   ...
@@ -480,7 +480,8 @@ passing an output parameter hash like `{:param_name => 'type'}` you can pass an 
       # Output parameters.
       {
         :string => {:my_output_var => 'varchar(100)'}
-      })[0][:my_output_var]
+      }
+    )[0][:my_output_var]
 
     expect(result).to be == 'Hello John'
   ...
