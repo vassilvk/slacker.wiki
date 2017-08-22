@@ -77,8 +77,9 @@ Slacker DSL is a collection of database-aware and Slacker project-specific metho
 * <a href="#touch_csv">touch_csv</a>
 * <a href="#match">match</a>
 
-In addition to the built-in DSL methods, the Slacker projects created by `slacker_new` have access to the following
-helper methods:
+In addition to the built-in DSL methods, if you create your Slacker projects with `slacker_new`, you will have access to
+the following helper methods which allow you to execute and test stored procedures, scalar functions and table functions
+without the need to write SQL code templates:
 
 * <a href="#sproc">sproc</a>
 * <a href="#s_func">s_func</a>
