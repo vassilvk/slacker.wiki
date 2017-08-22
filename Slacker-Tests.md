@@ -438,9 +438,10 @@ SQL templates.
 The method takes three parameters - a stored procedure name, an optional hash of input parameters and an optional hash
 of output parameters.
 
-When invoking a stored procedure with output parameters, the helper method will produce SQL script which declares variables populated with the output parameter values.
+When invoking a stored procedure with output parameters, the helper method will produce SQL script which declares variables
+which will be populated with the output values.
 
-The script will then perform a `select` statement and put those variables in the last resultset of the script execution.
+The script will then perform a `select` with the names of the variables as columns.
 
 For example:
 
@@ -490,6 +491,18 @@ passing an output parameter hash like `{:param_name => 'type'}` you can pass an 
 This will generate a SQL script which declares variable `@my_output_var` of type `varchar(100)` and passes it to the output
 parameter `@string`.
 
+### <a name="s_func">s_func</a>
+
+`s_func` is a helper method which allows you to execute an arbitrary scalar function with an arbitrary number of parameters.
+
+For example:
+
+```ruby
+  ...
+    result = s_func('COALESCE', nil, 12, nil, 24)
+    expect(result).to be == 12
+  ...
+```
 
 
 ## Common Methods
