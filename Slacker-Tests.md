@@ -145,8 +145,8 @@ describe 'My database' do
   it 'contains sysrowsetcolumns' do
     res = query("select * from sysobjects where xtype = 'S' and name = 'sysrowsetcolumns';")
 
-    res.count.should == 1
-    res[0][:name].should == 'sysrowsetcolumns';
+    expect(res.count).to be == 1
+    expect(res[0][:name]).to be == 'sysrowsetcolumns';
   end
 
 end
@@ -158,9 +158,9 @@ If a block is passed to `query`, it yields this block and passes the results to 
 ```ruby
 ...
 query "select id, name from sysobjects where xtype = 'S' order by name asc;" do |res|
-  res.count.should == 41
-  res[0][:name].should == 'sysallocunits'
-  res[1][:name].should == 'sysasymkeys'
+  expect(res.count).to be == 41
+  expect(res[0][:name]).to be == 'sysallocunits'
+  expect(res[1][:name]).to be == 'sysasymkeys'
 end
 ...
 ```
@@ -407,20 +407,20 @@ For example, if we loaded data into a table through a complex stored procedure a
 
 ```ruby
   ...
-    sql.get_calculated_data.should match('expected_result.csv')
+    expect(sql.get_calculated_data).to match('expected_result.csv')
   ...
 ```
 
 Slacker performs an exact match of the resultset with the contents of the CSV file. If it finds that the resultset does not match the CSV file it fails the test with a message similar to:
 
-    Failure/Error: sql.get_calculated_data.should match('expected_result.csv')
+    Failure/Error: expect(sql.get_calculated_data).to match('expected_result.csv')
       Field "xyz", Record 12: Expected value "12.5", got "9.65"
 
 Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) objects:
 ```ruby
   ...
     csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
-    sql.get_calculated_data.should match(csv_obj)
+    expect(sql.get_calculated_data).to match(csv_obj)
   ...
 ```
 
