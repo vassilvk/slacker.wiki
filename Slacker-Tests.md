@@ -77,6 +77,13 @@ Slacker DSL is a collection of database-aware and Slacker project-specific metho
 * <a href="#touch_csv">touch_csv</a>
 * <a href="#match">match</a>
 
+In addition to the built-in DSL methods, the Slacker projects created by `slacker_new` have access to the following
+helper methods:
+
+* <a href="#sproc">sproc</a>
+* <a href="#s_func">s_func</a>
+* <a href="#t_func">t_func</a>
+
 ### <a name="query">query</a>
 Use `query` to execute a T-SQL script of one or more statements against the target database.  
 
