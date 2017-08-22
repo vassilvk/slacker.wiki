@@ -23,7 +23,7 @@ describe 'my_nifty_sproc' do
 end
 ```
 
-If you are not familiar with the basic RSpec specification structure, please [take a look here](http://relishapp.com/rspec/rspec-core/v/2-5/dir/example-groups/basic-structure-describe-it).
+If you are not familiar with the basic RSpec specification structure, please [take a look here](https://relishapp.com/rspec/rspec-core/v/3-6/docs/example-groups/basic-structure-describe-it).
 
 __Context Setup__
 
