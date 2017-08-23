@@ -64,12 +64,12 @@ Slacker executes each example in a separate T-SQL transaction which is rolled ba
 
 All the code of an example, including the `before(:each)` and `after(:each)` blocks, is executed in the context of its  transaction.
 
-The transaction of an example begins before executing the first `before(:each)` block of the example (or before the example begins in case there is no `before(:each)` block) and is rolled back after the last `after(:each)` block of the example (or after the example completes or fails in case there is no `after(:each)` block).  
+The transaction of an example begins before executing the first `before(:each)` block of the example (or before the example begins in case there is no `before(:each)` block). The transaction of an example is rolled back after the last `after(:each)` block of the example (or after the example completes or fails in case there is no `after(:each)` block).
 
 This ensures that every example starts with a clean slate database. It also means that you do not need to clean up your test database after every execution of Slacker -- all changes performed by an example and its `before(:each)` and `after(:each)` blocks are automatically rolled back at the end of the example.
 
 ## <a name="slacker_dsl">Slacker DSL</a>
-Slacker DSL is a collection of database-aware and Slacker project-specific methods available to your specification code.
+Slacker DSL is a collection of database-aware and Slacker project-specific methods available to your test code.
 
 * <a href="#query">query</a>
 * <a href="#sql">sql</a>
@@ -78,7 +78,7 @@ Slacker DSL is a collection of database-aware and Slacker project-specific metho
 * <a href="#touch_csv">touch_csv</a>
 * <a href="#match">match</a>
 
-In addition to the built-in DSL methods, if you create your Slacker projects with `slacker_new`, you will have access to
+In addition to the built-in DSL methods, if you create your Slacker projects with [`slacker_new`](https://github.com/vassilvk/slacker/wiki/Slacker-Project), you will have access to
 the following helper methods which allow you to execute and test stored procedures, scalar functions and table functions
 without the need to write SQL code templates:
 
