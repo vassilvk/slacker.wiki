@@ -390,7 +390,7 @@ This would generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3
 ### <a name="match">match</a>
 `match` is a custom Slacker matcher used to compare the resultset returned by the `query` method or a `sql` template with the contents of a CSV file or a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object.  
 
-For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, if those results are in a tabular format, we could compare them with the expected data stored in a CSV file like this (assume that `sql/get_calculated_data.sql.erb` contains the SQL code to select the resulting data from the table):
+For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, we could compare them with the expected data stored in a CSV file like this (assume that `sql/get_calculated_data.sql.erb` contains the SQL code to select the resulting data from the table):
 
 ```ruby
 expect(sql.get_calculated_data).to match('expected_result.csv')
