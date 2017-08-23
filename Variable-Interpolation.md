@@ -26,9 +26,11 @@ The solution is called _variable interpolation_.
 We could have implemented the code like this:
 
 ```ruby
-@x = query("declare @x int;
+@x = query("
+       declare @x int;
        select top 1 @x = x from dbo.Whatever;
-       select @x as x;")[0][:x]
+       select @x as x;
+     ")[0][:x]
 
 y = query("select name from dbo.Customer where age > %{@x};")[0][:name]
 ```
