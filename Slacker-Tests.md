@@ -321,21 +321,27 @@ Now let's say we had to load a database table with 5 records similar to the abov
 We can call touch_csv to generate this CSV object for us:
 
 ```ruby
-csv_obj = touch_csv('one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
-                                             {:name => 'Ethan'},
-                                             {:name => 'Hunter'},
-                                             {:name => 'Kyle', :age => '23'},
-                                             {:name => 'Jennifer'}])
+csv_obj = touch_csv('one_good_customer.csv',
+                    [
+                      {:name => 'Melissa', :age => '13'},
+                      {:name => 'Ethan'},
+                      {:name => 'Hunter'},
+                      {:name => 'Kyle', :age => '23'},
+                      {:name => 'Jennifer'}
+                    ]
+                  )
 ```
 
 This will generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
 
 ```ruby
-[{:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
-{:name => 'Ethan', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
-{:name => 'Hunter', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
-{:name => 'Kyle', :age => '23', :attr1 => 'abc', :attr2 => 'xyz'},
-{:name => 'Jennifer', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'}]
+[
+  {:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
+  {:name => 'Ethan', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
+  {:name => 'Hunter', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'},
+  {:name => 'Kyle', :age => '23', :attr1 => 'abc', :attr2 => 'xyz'},
+  {:name => 'Jennifer', :age => '20', :attr1 => 'abc', :attr2 => 'xyz'}
+]
 ```
 
 `touch_csv` loads the CSV file passed as the first parameter and then modifies it according to the hash-array passed as a second parameter. If the hash-array contains more records than the source CSV file, `touch_csv` pads the result with records copied from the source CSV and then applies changes to the fields according to the hash-array.
@@ -385,9 +391,11 @@ csv_obj = touch_csv('one_good_customer.csv',
 This will generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
 
 ```ruby
-[{:name => 'Melissa', :age => '20', :attr1 => 'abc_1', :attr2 => 'xyz_1'},
-{:name => 'Ethan', :age => '20', :attr1 => 'abc_2', :attr2 => 'xyz_2'},
-{:name => 'Hunter', :age => '20', :attr1 => 'abc_3', :attr2 => 'xyz_3'}]
+[
+  {:name => 'Melissa', :age => '20', :attr1 => 'abc_1', :attr2 => 'xyz_1'},
+  {:name => 'Ethan', :age => '20', :attr1 => 'abc_2', :attr2 => 'xyz_2'},
+  {:name => 'Hunter', :age => '20', :attr1 => 'abc_3', :attr2 => 'xyz_3'}
+]
 ```
 
 `touch_csv` takes the third parameter as an indication that the values for the fields whose names are keys in that hash have to be generated. The value generation is performed by appending the index of the current record (starting at 1) to the value associated with the field's name in the third parameter passed to `touch_csv`.
