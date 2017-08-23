@@ -143,7 +143,7 @@ returns...
 ```
 
 The result of a query can be verified with the help of RSpec expectations.
-For example, the following example makes sure that our database has a system object called `sysrowsetcolumns`:
+For example, the following example makes sure that our database has exactly one system object called `sysrowsetcolumns`:
 
 ```ruby
 describe 'My database' do
@@ -159,7 +159,7 @@ end
 ```
 
 
-If a block is passed to `query`, it yields this block and passes the results to it as a block parameter:
+If a Ruby block is passed to `query`, it yields this block and passes the results to it as a block parameter:
 
 ```ruby
 query "select id, name from sysobjects where xtype = 'S' order by name asc;" do |res|
@@ -183,7 +183,7 @@ select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
 select @x as [name];
 ```
 
-And here's one intermixed with Ruby (for now don't mind the `options` call below -- will cover that later):
+And here's one intermixed with Ruby (for now ignore the `options` calls below -- we'll cover that later):
 
 ```erb
 select * from customer
@@ -191,7 +191,8 @@ select * from customer
     and first_name = '<%= options[:name] %>';
 ```
 
-A SQL template stored in folder `sql` automatically appears as a method of the object returned by method `sql`.  
+A SQL template stored in folder `sql` automatically appears as a method of the object returned by method `sql`.
+
 For example, the above template could be invoked as follows:
 
 ```ruby
@@ -389,7 +390,7 @@ This would generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3
 ### <a name="match">match</a>
 `match` is a custom Slacker matcher used to compare the resultset returned by the `query` method or a `sql` template with the contents of a CSV file or a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object.  
 
-For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, if those results are in a tabular format, we could compare them with the expected data stored in a CSV file like this:
+For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, if those results are in a tabular format, we could compare them with the expected data stored in a CSV file like this (assume that `sql/get_calculated_data.sql.erb` contains the SQL code to select the resulting data from the table):
 
 ```ruby
 expect(sql.get_calculated_data).to match('expected_result.csv')
