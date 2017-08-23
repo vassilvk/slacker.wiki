@@ -38,7 +38,7 @@ If you are getting YAML-related errors after you modify database.yml, make sure 
 
 ### ODBC vs TDS
 Originally slacker connected to SQL Server using driver `ruby-odbc`. As of version 1.0.16, support was added for the more robust cross-platform TDS protocol via driver `tiny_tds`.
-If you plan on running Slacker on Linux, MacOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
+If you plan on running Slacker on Linux, macOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
 
 ##### ODBC Setup
 * Make sure that named pipes are enabled for the SQL Server instance.
