@@ -417,14 +417,16 @@ expect(result).to match('expected_order_items_1.csv')
 
 Slacker performs an exact match comparison between the resultset and the contents of the CSV file. If it finds that the resultset does not match the CSV file it fails the test with a message similar to:
 
-    Failure/Error: expect(sql.get_calculated_data).to match('expected_result.csv')
+    Failure/Error: expect(result).to match('expected_order_items_1.csv')
       Field "xyz", Record 12: Expected value "12.5", got "9.65"
 
-Of course `match` can be used with pre-loaded [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) objects:
+Of course `match` can be used with pre-loaded [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) objects as well:
 ```ruby
 csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
 expect(sql.get_calculated_data).to match(csv_obj)
 ```
+
+This means that you can run comparisons against expectations produced by `touch_csv`, which opens the door for matrix-based combinatorial testing scenarios.
 
 ### <a name="sproc">sproc</a>
 `sproc` is a helper method which makes it easy to call and test stored procedures without having to create parameterized
