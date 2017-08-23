@@ -117,8 +117,8 @@ When the script passed to `query` generates multiple resultsets, `query` returns
 For example:
 
 ```ruby
-  res = query("select id, name from sysobjects where xtype = 'S';
-               select count(*) c from sysobjects;")
+res = query("select id, name from sysobjects where xtype = 'S';
+             select count(*) c from sysobjects;")
 ```
 
 returns...
@@ -155,11 +155,11 @@ end
 If a block is passed to `query`, it yields this block and passes the results to it as a block parameter:
 
 ```ruby
-  query "select id, name from sysobjects where xtype = 'S' order by name asc;" do |res|
-    expect(res.count).to be == 41
-    expect(res[0][:name]).to be == 'sysallocunits'
-    expect(res[1][:name]).to be == 'sysasymkeys'
-  end
+query "select id, name from sysobjects where xtype = 'S' order by name asc;" do |res|
+  expect(res.count).to be == 41
+  expect(res[0][:name]).to be == 'sysallocunits'
+  expect(res[1][:name]).to be == 'sysasymkeys'
+end
 ```
 
 ### <a name="sql">sql</a>
@@ -170,35 +170,35 @@ The `sql` folder of a [[Slacker project]] is where you put your SQL templates. A
 Here's an example of a simple pure SQL template (no Ruby) stored in file `sql/get_top_sys_object.sql.erb`:
 
 ```sql
-  declare @x varchar(250);
-  
-  select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
-  select @x as [name];
+declare @x varchar(250);
+
+select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
+select @x as [name];
 ```
 
 And here's one intermixed with Ruby (for now don't mind the `options` call below -- will cover that later):
 
 ```erb
-  select * from customer
-    where age > <%= options[:age_limit] %>
-      and first_name = '<%= options[:name] %>';
+select * from customer
+  where age > <%= options[:age_limit] %>
+    and first_name = '<%= options[:name] %>';
 ```
 
 A SQL template stored in folder `sql` automatically appears as a method of the object returned by method `sql`.  
 For example, the above template could be invoked as follows:
 
 ```ruby
-  res = sql.get_top_sys_object
+res = sql.get_top_sys_object
 ```
 
 ...or like this:
 
 ```ruby
-  sql.get_top_sys_object do |res|
+sql.get_top_sys_object do |res|
 
-    ...
+  ...
 
-  end
+end
 ```
 
 The object returned by `sql` strictly follows the structure of your `sql` folder.  
@@ -219,10 +219,10 @@ For example, if the contents of your `sql` folder looked like this:
 ...the above four templates could be invoked as follows:
 
 ```ruby
-  sql.template_x
-  sql.common_templates.template_y
-  sql.common_templates.template_z
-  sql.special_templates.template_x
+sql.template_x
+sql.common_templates.template_y
+sql.common_templates.template_z
+sql.special_templates.template_x
 ```
 
 __SQL Template Parameters__
@@ -232,23 +232,23 @@ When a SQL template is invoked with a hash passed as a parameter, this hash beco
 For example, if we called a template like this:
 
 ```ruby
-  res = sql.template_name(:age_limit => 17, :name => 'John')
+res = sql.template_name(:age_limit => 17, :name => 'John')
 ```
 
 ...and if the code of the template looked like this...
 
 ```erb
-  select * from customer
-    where age > <%= options[:age_limit] %>
-      and first_name = '<%= options[:name] %>';
+select * from customer
+  where age > <%= options[:age_limit] %>
+    and first_name = '<%= options[:name] %>';
 ```
 
 ...Slacker will evaluate the template to the following SQL script:
 
 ```sql
-  select * from customer
-    where age > 17
-      and first_name = 'John';
+select * from customer
+  where age > 17
+    and first_name = 'John';
 ```
 
 ### <a name="csv">csv</a>
@@ -264,7 +264,7 @@ For example, if we had the following `data/my_data.csv` file:
 ...we would be able to access the above data from any a Slacker specification as follows:
 
 ```ruby
-  my_csv = csv('my_data.csv')
+my_csv = csv('my_data.csv')
 ```
 
 Method `csv` is useful when you need to load a CSV file in memory and manipulate it before passing it to one of the other CSV related methods such as `load_csv` and `match`. 
@@ -281,7 +281,7 @@ For example, if we had the following `data/my_data.csv` file:
 We can load it into table `dbo.MyCustomer` from within a Slacker specification:
 
 ```ruby
-  load_csv('my_data.csv', 'dbo.MyCustomer')
+load_csv('my_data.csv', 'dbo.MyCustomer')
 ```
 
 This generates an `INSERT` SQL statement with `UNION ALL` to combine the CSV data into a resultset which is then loaded into the target table. No data is deleted from the table prior to the INSERT.
@@ -292,9 +292,9 @@ Note that the column names of the CSV file must exist in the target table, other
 This is useful in case you need to modify the CSV data before loading it into the table:
 
 ```ruby
-  my_csv_obj = csv('my_data.csv')
-  my_csv_obj[0][:name] = 'Peter' # Replace John with Peter
-  load_csv(my_csv_obj, 'dbo.MyCustomer')
+my_csv_obj = csv('my_data.csv')
+my_csv_obj[0][:name] = 'Peter' # Replace John with Peter
+load_csv(my_csv_obj, 'dbo.MyCustomer')
 ```
 
 ### <a name="touch_csv">touch_csv</a>
@@ -312,12 +312,11 @@ Now let's say we had to load a database table with 5 records similar to the abov
 We can call touch_csv to generate this CSV object for us:
 
 ```ruby
- csv_obj = touch_csv('one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
-                                               {:name => 'Ethan'},
-                                               {:name => 'Hunter'},
-                                               {:name => 'Kyle', :age => '23'},
-                                               {:name => 'Jennifer'}])
-
+csv_obj = touch_csv('one_good_customer.csv', [{:name => 'Melissa', :age => '13'},
+                                             {:name => 'Ethan'},
+                                             {:name => 'Hunter'},
+                                             {:name => 'Kyle', :age => '23'},
+                                             {:name => 'Jennifer'}])
 ```
 
 This will generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
@@ -335,24 +334,24 @@ This will generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/
 If you need to modify only the first record of a CSV file, you can simply pass a hash as the second parameter to `touch_csv`:
 
 ```ruby
-  csv_obj = touch_csv('one_good_customer.csv', {:name => 'Melissa', :age => '13'})
+csv_obj = touch_csv('one_good_customer.csv', {:name => 'Melissa', :age => '13'})
 ```
 
 ...or simply:
 
 ```ruby
-  csv_obj = touch_csv('one_good_customer.csv', :name => 'Melissa', :age => '13')
+csv_obj = touch_csv('one_good_customer.csv', :name => 'Melissa', :age => '13')
 ```
 
 
 `touch_csv` can also be called with a pre-loaded CSV object:
 
 ```ruby
-  csv_obj1 = csv('my_data.csv')
-  
-  ...
-  
-  csv_obj2 = touch_csv(csv_obj1, :x => 'xyz')
+csv_obj1 = csv('my_data.csv')
+
+...
+
+csv_obj2 = touch_csv(csv_obj1, :x => 'xyz')
 ```
 
 In case you need to generate data for particular fields and you don't really care what the values are, as long as they are unique per record, you can use the third parameter of `touch_csv`.  
@@ -364,9 +363,9 @@ Consider again our `one_good_customer.csv` CSV file located in `data`:
 If we wanted to generate a 3-record CSV object with predefined names and unique values for fields `attr1` and `attr2`, we would call `touch_csv` like this:
 
 ```ruby
-  csv_obj = touch_csv('one_good_customer.csv',
-                     [{:name => 'Melissa'}, {:name => 'Ethan'}, {:name => 'Hunter'}],
-                     {:attr1 => 'abc_', :attr2 => 'xyz_'})
+csv_obj = touch_csv('one_good_customer.csv',
+                   [{:name => 'Melissa'}, {:name => 'Ethan'}, {:name => 'Hunter'}],
+                   {:attr1 => 'abc_', :attr2 => 'xyz_'})
 ```
 
 This would generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
@@ -385,7 +384,7 @@ This would generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3
 For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, if those results are in a tabular format, we could compare them with the expected data stored in a CSV file like this:
 
 ```ruby
-  expect(sql.get_calculated_data).to match('expected_result.csv')
+expect(sql.get_calculated_data).to match('expected_result.csv')
 ```
 
 Slacker performs an exact match of the resultset with the contents of the CSV file. If it finds that the resultset does not match the CSV file it fails the test with a message similar to:
@@ -395,8 +394,8 @@ Slacker performs an exact match of the resultset with the contents of the CSV fi
 
 Of course `match` can be used with pre-loaded [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) objects:
 ```ruby
-  csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
-  expect(sql.get_calculated_data).to match(csv_obj)
+csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
+expect(sql.get_calculated_data).to match(csv_obj)
 ```
 
 ### <a name="sproc">sproc</a>
@@ -404,8 +403,8 @@ Of course `match` can be used with pre-loaded [CSV::Table](https://ruby-doc.org/
 SQL templates.
 
 ```ruby
-  result = sproc('dbo.My_Sproc', :param1 => 12, :param2 => 'Hello')
-  expect(result).to match('expected_result.csv')
+result = sproc('dbo.My_Sproc', :param1 => 12, :param2 => 'Hello')
+expect(result).to match('expected_result.csv')
 ```
 
 The method takes three parameters - a stored procedure name, an optional hash of input parameters and an optional hash
@@ -419,19 +418,19 @@ The script will then perform a `select` with the names of the variables as colum
 For example:
 
 ```ruby
-  result = sproc('xp_sprintf',
-    # Input parameters.
-    {
-      :format => 'Hello %s',
-      :argument1 => 'Marry'
-    },
-    # Output parameters.
-    {
-      :string => 'varchar(100)'
-    }
-  )[0][:string]
+result = sproc('xp_sprintf',
+  # Input parameters.
+  {
+    :format => 'Hello %s',
+    :argument1 => 'Marry'
+  },
+  # Output parameters.
+  {
+    :string => 'varchar(100)'
+  }
+)[0][:string]
 
-  expect(result).to be == 'Hello Marry'
+expect(result).to be == 'Hello Marry'
 ```
 
 This call will declare variable `@string` of type `varchar(100)` and will pass it as the `output` value to parameter named `@string`.
@@ -442,19 +441,19 @@ passing an output parameter hash like `{:param_name => 'type'}` you can pass an 
 `{:param_name => {:var_name => 'type'}}`:
 
 ```ruby
-  result = sproc('xp_sprintf',
-    # Input parameters.
-    {
-      :format => 'Hello %s',
-      :argument1 => 'John'
-    },
-    # Output parameters.
-    {
-      :string => {:my_output_var => 'varchar(100)'}
-    }
-  )[0][:my_output_var]
+result = sproc('xp_sprintf',
+  # Input parameters.
+  {
+    :format => 'Hello %s',
+    :argument1 => 'John'
+  },
+  # Output parameters.
+  {
+    :string => {:my_output_var => 'varchar(100)'}
+  }
+)[0][:my_output_var]
 
-  expect(result).to be == 'Hello John'
+expect(result).to be == 'Hello John'
 ```
 
 This will generate a SQL script which declares variable `@my_output_var` of type `varchar(100)` and passes it to the output
@@ -467,8 +466,8 @@ parameter `@string`.
 For example:
 
 ```ruby
-  result = s_func('COALESCE', nil, 12, nil, 24)
-  expect(result).to be == 12
+result = s_func('COALESCE', nil, 12, nil, 24)
+expect(result).to be == 12
 ```
 
 ### <a name="t_func">t_func</a>
@@ -478,10 +477,10 @@ For example:
 For example:
 
 ```ruby
-  expect(t_func('dbo.tf_Fibonacci', 1000000)).to match('helper_method_examples/fibonacci_1.csv')
+expect(t_func('dbo.tf_Fibonacci', 1000000)).to match('helper_method_examples/fibonacci_1.csv')
 
-  result = t_func('dbo.tf_My_Function', 'param_1_value', 12, 102.32)
-  expect(result).to be == 12
+result = t_func('dbo.tf_My_Function', 'param_1_value', 12, 102.32)
+expect(result).to be == 12
 ```
 
 ### Table-Valued Parameters
@@ -493,37 +492,36 @@ Here's an example.
 Let's say that we have a user-defined table type:
 
 ```sql
-  create type dbo.NumberTable as table
-  (
-    number int
-  );
-
+create type dbo.NumberTable as table
+(
+  number int
+);
 ```
 
 And let's say that we had a table function with the following signature:
 
 ```sql
-  create function dbo.tf_MultiplyNumbers
-  (
-    @numbers dbo.NumberTable readonly,
-    @multiplier int
-  )
-  ...
+create function dbo.tf_MultiplyNumbers
+(
+  @numbers dbo.NumberTable readonly,
+  @multiplier int
+)
+...
 ```
 
 We could call it by passing a table-valued variable like this:
 
 ```ruby
-  # Declare a table-valued variable by passing its name, type, columns to populate
-  # and record values.
-  @my_table_variable = TableVariable.new(
-    '@my_table_variable',
-    'dbo.NumberTable',
-    ['number'],
-    [[1], [2], [3]]
-  )
+# Declare a table-valued variable by passing its name, type, columns to populate
+# and record values.
+@my_table_variable = TableVariable.new(
+  '@my_table_variable',
+  'dbo.NumberTable',
+  ['number'],
+  [[1], [2], [3]]
+)
 
-  result = t_func('dbo.tf_MultiplyNumbers', @my_table_variable, 24)
+result = t_func('dbo.tf_MultiplyNumbers', @my_table_variable, 24)
 ```
 
 
@@ -531,26 +529,26 @@ We could call it by passing a table-valued variable like this:
 Very often two or more examples in a specification share the same functionality. If you see that you are typing the same code over and over again in different examples, you can factor that code out in a method like this:
 
 ```ruby
-  describe 'XYZ' do
+describe 'XYZ' do
 
-    def my_common_method(param1, param2)
-      # Common code
-      ...
-    end
-
-    it 'should work as expected with abc and xyz' do
-      ...
-      my_common_method('abc', 'xyz')
-      ...
-    end
-
-    it 'should work as expected with bbc and nbc' do
-      ...
-      my_common_method('bbc', 'nbc')
-      ...
-    end
-
+  def my_common_method(param1, param2)
+    # Common code
+    ...
   end
+
+  it 'should work as expected with abc and xyz' do
+    ...
+    my_common_method('abc', 'xyz')
+    ...
+  end
+
+  it 'should work as expected with bbc and nbc' do
+    ...
+    my_common_method('bbc', 'nbc')
+    ...
+  end
+
+end
 ```
 
 
