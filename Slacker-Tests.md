@@ -1,4 +1,4 @@
-Slacker is based on [RSpec](http://rspec.info/) - one of the most popular behavior-driven development (BDD) frameworks for Ruby.  
+Slacker is based on [RSpec](http://rspec.info/) - one of the most popular behavior-driven development (BDD) frameworks for Ruby.<br/>
 As such, a Slacker test is essentially an RSpec specification (with a twist - keep reading).
 
 All specifications (or tests) are located in the `spec` sub-folder of a [[Slacker project]]. A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
@@ -528,11 +528,12 @@ Let's say that we have a user-defined table type:
 ```sql
 create type dbo.NumberTable as table
 (
-  number int
+  number_1 int,
+  number_2 int
 );
 ```
 
-And let's say that we had a table function with the following signature:
+And let's say that we have a table function with the following signature:
 
 ```sql
 create function dbo.tf_MultiplyNumbers
@@ -543,19 +544,23 @@ create function dbo.tf_MultiplyNumbers
 ...
 ```
 
-We could call it by passing a table-valued variable like this:
+We could call `dbo.tf_MultiplyNumbers` by passing a table-valued variable like this:
 
 ```ruby
 # Declare a table-valued variable by passing its name, type, columns to populate
 # and record values.
-@my_table_variable = TableVariable.new(
+my_table_variable = TableVariable.new(
   '@my_table_variable',
   'dbo.NumberTable',
-  ['number'],
-  [[1], [2], [3]]
+  ['number_1', 'number_2'],
+  [
+    [1, 12],
+    [2, 4],
+    [3, 7]
+  ]
 )
 
-result = t_func('dbo.tf_MultiplyNumbers', @my_table_variable, 24)
+result = t_func('dbo.tf_MultiplyNumbers', my_table_variable, 24)
 ```
 
 
