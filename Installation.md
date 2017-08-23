@@ -1,6 +1,6 @@
 ## Requirements
 
-* 64-bit Ruby 2.x on Windows, Linux or MacOS.
+* 64-bit Ruby 2.x on Windows, Linux or macOS.
 * SQL Server 2008 - 2016.
 
 
