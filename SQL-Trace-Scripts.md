@@ -32,7 +32,7 @@ The example creates a table, then queries SQL Server's schema for that object by
 
 ```ruby
   ...
-  query_result.count.should == 2
+  expect(query_result.count).to be == 2
   ...
 ```
 
