@@ -400,7 +400,7 @@ For example, if a complex stored procedure produced data and stored it in a tabl
 expect(sql.get_calculated_data).to match('expected_result.csv')
 ```
 
-Slacker performs an exact match of the resultset with the contents of the CSV file. If it finds that the resultset does not match the CSV file it fails the test with a message similar to:
+Slacker performs an exact match comparison between the resultset and the contents of the CSV file. If it finds that the resultset does not match the CSV file it fails the test with a message similar to:
 
     Failure/Error: expect(sql.get_calculated_data).to match('expected_result.csv')
       Field "xyz", Record 12: Expected value "12.5", got "9.65"
