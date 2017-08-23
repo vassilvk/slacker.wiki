@@ -315,7 +315,7 @@ The output of `touch_csv` can be passed to any of the other CSV methods such as 
 Let's say that you have the following single-record CSV file `data/one_good_customer.csv`:
 
     "name", "age", "attr1", "attr2"
-    "John","20","abc", "xyz"
+    "John", "20", "abc", "xyz"
 
 Now let's say we had to load a database table with 5 records similar to the above record, but with unique names.  
 We can call touch_csv to generate this CSV object for us:
@@ -364,20 +364,25 @@ csv_obj2 = touch_csv(csv_obj1, :x => 'xyz')
 ```
 
 In case you need to generate data for particular fields and you don't really care what the values are, as long as they are unique per record, you can use the third parameter of `touch_csv`.  
-Consider again our `one_good_customer.csv` CSV file located in `data`:
+Consider again our `one_good_customer.csv` file located in `data`:
 
     "name", "age", "attr1", "attr2"
-    "John","20","abc", "xyz"
+    "John", "20", "abc", "xyz"
 
-If we wanted to generate a 3-record CSV object with predefined names and unique values for fields `attr1` and `attr2`, we would call `touch_csv` like this:
+If we want to generate a 3-record CSV object with predefined names and unique values for fields `attr1` and `attr2`, we can call `touch_csv` like this:
 
 ```ruby
 csv_obj = touch_csv('one_good_customer.csv',
-                   [{:name => 'Melissa'}, {:name => 'Ethan'}, {:name => 'Hunter'}],
-                   {:attr1 => 'abc_', :attr2 => 'xyz_'})
+                    [
+                      {:name => 'Melissa'},
+                      {:name => 'Ethan'},
+                      {:name => 'Hunter'}
+                    ],
+                    {:attr1 => 'abc_', :attr2 => 'xyz_'}
+                  )
 ```
 
-This would generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
+This will generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
 
 ```ruby
 [{:name => 'Melissa', :age => '20', :attr1 => 'abc_1', :attr2 => 'xyz_1'},
