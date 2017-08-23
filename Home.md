@@ -7,7 +7,7 @@ describe 'Get_Top_Customers' do
   it 'ranks customers using the "Avg Weighted Days to Pay" ranking method' do
 
     # Load test data into table dbo.Customer.
-    load_csv('customter_seed_data.csv', 'dbo.Customer')
+    load_csv('customer_seed_data.csv', 'dbo.Customer')
 
     # Run stored procedure Get_Top_Customers and match resultset against expected results.
     expect(sproc 'dbo.Get_Top_Customers', :limit => 5).to match('expected_results.csv')
