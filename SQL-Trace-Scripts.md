@@ -83,7 +83,7 @@ rollback transaction;
 
 --               SLACKER RESULTS
 -- *******************************************
--- Failure/Error: query_result.count.should == 2
+-- Failure/Error: expect(query_result.count).to be == 2
 -- expected: 2
 --      got: 1 (using ==)
 -- # ./spec/sample_1.rb:46:in `block (2 levels) in <top (required)>'
