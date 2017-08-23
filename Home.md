@@ -25,5 +25,3 @@ Slacker is a transactional RSpec-based framework for developing automated tests 
  * [[Helper Modules]]
  * [[SQL Trace Scripts]]
  * [[Variable Interpolation]]
-
- > [Slacker Mailing List](https://groups.google.com/forum/#!forum/ruby_slacker)
