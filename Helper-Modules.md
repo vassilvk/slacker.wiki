@@ -28,7 +28,7 @@ end
 
 Be careful when you name your module files. Slacker infers the name of the module by looking at the name of the file.  
 
-For example, if your module is called `Common`, it has to be located in file `lib/helpers/common.rb`. On the other hand, if the module is called `MyModule`, you have to put it in file `lib/helpers/my_module.rb`.
+For example, if your module is called `Common`, it has to be located in file `lib/helpers/common.rb`. If the module is called `MyModule`, it should be located in file `lib/helpers/my_module.rb`.
 
 You can create as many helper modules as you like. Slacker will load them all and will make their methods available to all your specifications.
 
