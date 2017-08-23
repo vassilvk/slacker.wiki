@@ -26,7 +26,7 @@ describe 'My fabulous sproc'
 end
 ```
 
-Be careful how you name your module files. Slacker infers the name of the module by looking at the name of the file.  
+Be careful when you name your module files. Slacker infers the name of the module by looking at the name of the file.  
 
 For example, if your module is called `Common`, it has to be located in file `lib/helpers/common.rb`. On the other hand, if the module is called `MyModule`, you have to put it in file `lib/helpers/my_module.rb`.
 
