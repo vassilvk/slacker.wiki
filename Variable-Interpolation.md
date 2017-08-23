@@ -13,7 +13,7 @@ select top 1 x from dbo.Whatever;
 select name from dbo.Customer where age > 36;
 ```
 
-The above example assumes that 36 is the value of the x column of table dbo.Whatever at the time the example is executed.
+The SQL trace file above captures the value 36 for x, which is true at the time of test execution.  
 The problem here is that the value 36 is now hard-coded in the SQL trace script which makes it impossible to debug this script at a later date when 36 may not be the top value.
 This may not look like an issue with the current example, however imagine an example where a stored procedure creates a new record and returns the ID of the new record (possibly through an output parameter). Then we may want to use that ID to call other sprocs to perform operations against that record.
 What we really want is to have our examples work AND generate executable SQL traces.
