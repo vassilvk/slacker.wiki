@@ -252,7 +252,7 @@ select * from customer
 ```
 
 ### <a name="csv">csv</a>
-Method `csv` loads a CSV file from folder `data` and returns a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object.
+Method `csv` loads a CSV file into a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object.
 
 For example, if we had the following `data/my_data.csv` file:
 
@@ -261,11 +261,12 @@ For example, if we had the following `data/my_data.csv` file:
     "Melissa", 21
     ...
 
-...we would be able to access the above data from any a Slacker specification as follows:
+...we would be able to access the above data from any Slacker specification as follows:
 
 ```ruby
 my_csv = csv('my_data.csv')
 ```
+Note that the CSV file path is relative to the project's `data` folder.
 
 Method `csv` is useful when you need to load a CSV file in memory and manipulate it before passing it to one of the other CSV related methods such as `load_csv` and `match`. 
 
