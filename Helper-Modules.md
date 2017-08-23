@@ -33,7 +33,8 @@ For example, if your module is called `Common`, it has to be located in file `li
 You can create as many helper modules as you like. Slacker will load them all and will make their methods available to all your specifications.
 
 ## Classes, etc.
-One more thing. Slacker automatically includes the `lib` folder on the Ruby path. This means that you can `require` any file located in that folder.  
+One more thing.  
+Slacker automatically adds the project's `lib` folder to the Ruby path. This means that you can `require` any file located in that folder.  
 For example, if you had a Ruby class implemented in `lib/my_nifty_class.rb`, you could load it in your helper modules or specifications like this:
 
 ```ruby
