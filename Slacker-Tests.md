@@ -80,7 +80,7 @@ Slacker DSL is a collection of database-aware and Slacker project-specific metho
 
 In addition to the built-in DSL methods, if you create your Slacker projects with [`slacker_new`](https://github.com/vassilvk/slacker/wiki/Slacker-Project), you will have access to
 the following helper methods which allow you to execute and test stored procedures, scalar functions and table functions
-without the need to write SQL code templates:
+without the need to invoke SQL through `query` or `sql`:
 
 * <a href="#sproc">sproc</a>
 * <a href="#s_func">s_func</a>
@@ -106,10 +106,12 @@ If the script generates a single resultset (such as in the example above), the r
 For example, the above call will return something of the sort:
 
 ```ruby
-[{:id => 4, :name => 'sysrowsetcolumns'},
-{:id => 5, :name => 'sysrowsets'},
-{:id => 7, :name => 'sysallocunits'},
-...]
+[
+  {:id => 4, :name => 'sysrowsetcolumns'},
+  {:id => 5, :name => 'sysrowsets'},
+  {:id => 7, :name => 'sysallocunits'},
+  ...
+]
 ```
 
 When the script passed to `query` generates multiple resultsets, `query` returns an array of resultsets.
@@ -126,12 +128,17 @@ returns...
 ```ruby
 [
   # First resultset
-  [{:id => 4, :name => 'sysrowsetcolumns'},
-  {:id => 5, :name => 'sysrowsets'},
-  {:id => 7, :name => 'sysallocunits'},
-  ...],
+  [
+    {:id => 4, :name => 'sysrowsetcolumns'},
+    {:id => 5, :name => 'sysrowsets'},
+    {:id => 7, :name => 'sysallocunits'},
+    ...
+  ],
+  
   # Second resultset
-  [:c => 41]
+  [
+    :c => 41
+  ]
 ]
 ```
 
