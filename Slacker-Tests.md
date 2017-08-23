@@ -142,7 +142,7 @@ returns...
 ]
 ```
 
-The result of a query is subject to RSpec expectations.  
+The result of a query can be verified with the help of RSpec expectations.
 For example, the following example makes sure that our database has a system object called `sysrowsetcolumns`:
 
 ```ruby
