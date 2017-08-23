@@ -1,4 +1,4 @@
-Slacker is based on [RSpec](https://github.com/rspec/rspec) - one of the most popular BDD frameworks for Ruby.  
+Slacker is based on [RSpec](https://github.com/rspec/rspec) - one of the most popular behavior-driven development (BDD) frameworks for Ruby.  
 As such, a Slacker test is essentially an RSpec specification (with a twist - keep reading).
 
 All specifications (or tests) are located in the `spec` sub-folder of a [[Slacker project]]. A specification contains one or more example groups defined using the `describe` method. Each example group contains one or more examples defined using the `it` method.
@@ -136,7 +136,7 @@ returns...
 ```
 
 The result of a query is subject to RSpec expectations.  
-For example, the following example makes sure that our database has a system object called "sysrowsetcolumns"
+For example, the following example makes sure that our database has a system object called `sysrowsetcolumns`:
 
 ```ruby
 describe 'My database' do
@@ -170,17 +170,18 @@ The `sql` folder of a [[Slacker project]] is where you put your SQL templates. A
 Here's an example of a simple pure SQL template (no Ruby) stored in file `sql/get_top_sys_object.sql.erb`:
 
 ```sql
-declare @x varchar(250);
-select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
-select @x as [name];
+  declare @x varchar(250);
+  
+  select top 1 @x = name from sysobjects where xtype = 'S' order by name asc;
+  select @x as [name];
 ```
 
 And here's one intermixed with Ruby (for now don't mind the `options` call below -- will cover that later):
 
 ```erb
-    select * from customer
-      where age > <%= options[:age_limit] %>
-        and first_name = '<%= options[:name] %>';
+  select * from customer
+    where age > <%= options[:age_limit] %>
+      and first_name = '<%= options[:name] %>';
 ```
 
 A SQL template stored in folder `sql` automatically appears as a method of the object returned by method `sql`.  
@@ -188,7 +189,6 @@ For example, the above template could be invoked as follows:
 
 ```ruby
   res = sql.get_top_sys_object
-
 ```
 
 ...or like this:
@@ -238,21 +238,21 @@ For example, if we called a template like this:
 ...and if the code of the template looked like this...
 
 ```erb
-    select * from customer
-      where age > <%= options[:age_limit] %>
-        and first_name = '<%= options[:name] %>';
+  select * from customer
+    where age > <%= options[:age_limit] %>
+      and first_name = '<%= options[:name] %>';
 ```
 
 ...Slacker will evaluate the template to the following SQL script:
 
 ```sql
-select * from customer
-  where age > 17
-    and first_name = 'John';
+  select * from customer
+    where age > 17
+      and first_name = 'John';
 ```
 
 ### <a name="csv">csv</a>
-Method `csv` loads a CSV file from folder `data` and returns a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.
+Method `csv` loads a CSV file from folder `data` and returns a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object.
 
 For example, if we had the following `data/my_data.csv` file:
 
@@ -288,7 +288,7 @@ This generates an `INSERT` SQL statement with `UNION ALL` to combine the CSV dat
 
 Note that the column names of the CSV file must exist in the target table, otherwise you will get an error while Slacker executes the generated INSERT SQL script.
 
-`load_csv` can be used to load data from a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object too.  
+`load_csv` can be used to load data from a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object too.  
 This is useful in case you need to modify the CSV data before loading it into the table:
 
 ```ruby
@@ -299,7 +299,7 @@ This is useful in case you need to modify the CSV data before loading it into th
 
 ### <a name="touch_csv">touch_csv</a>
 
-`touch_csv` is a data generator which helps you generate a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object with an arbitrary number of records populated with data based on a template CSV file.
+`touch_csv` is a data generator which helps you generate a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object with an arbitrary number of records populated with data based on a template CSV file.
 
 The output of `touch_csv` can be passed to any of the other CSV methods such as `load_csv` and `match`.
 
@@ -320,7 +320,7 @@ We can call touch_csv to generate this CSV object for us:
 
 ```
 
-This will generate the following [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object:
+This will generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
 
 ```ruby
 [{:name => 'Melissa', :age => '13', :attr1 => 'abc', :attr2 => 'xyz'},
@@ -369,7 +369,7 @@ If we wanted to generate a 3-record CSV object with predefined names and unique 
                      {:attr1 => 'abc_', :attr2 => 'xyz_'})
 ```
 
-This would generate the following [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object:
+This would generate the following [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object:
 
 ```ruby
 [{:name => 'Melissa', :age => '20', :attr1 => 'abc_1', :attr2 => 'xyz_1'},
@@ -380,7 +380,7 @@ This would generate the following [CSV::Table](http://www.ruby-doc.org/ruby-1.9/
 `touch_csv` takes the third parameter as an indication that the values for the fields whose names are keys in that hash have to be generated. The value generation is performed by appending the index of the current record (starting at 1) to the value associated with the field's name in the third parameter passed to `touch_csv`.
 
 ### <a name="match">match</a>
-`match` is a custom Slacker matcher used to compare the resultset returned by the `query` method or a `sql` template with the contents of a CSV file or a [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) object.  
+`match` is a custom Slacker matcher used to compare the resultset returned by the `query` method or a `sql` template with the contents of a CSV file or a [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) object.  
 
 For example, if we loaded data into a table through a complex stored procedure and we needed to compare the results, if those results are in a tabular format, we could compare them with the expected data stored in a CSV file like this:
 
@@ -393,7 +393,7 @@ Slacker performs an exact match of the resultset with the contents of the CSV fi
     Failure/Error: expect(sql.get_calculated_data).to match('expected_result.csv')
       Field "xyz", Record 12: Expected value "12.5", got "9.65"
 
-Of course `match` can be used with pre-loaded [CSV::Table](http://www.ruby-doc.org/ruby-1.9/classes/CSV/Table.html) objects:
+Of course `match` can be used with pre-loaded [CSV::Table](https://ruby-doc.org/stdlib-2.3.3/libdoc/csv/rdoc/CSV/Table.html) objects:
 ```ruby
   csv_obj = touch_csv('expected_result.csv', :xyz => '12.5')
   expect(sql.get_calculated_data).to match(csv_obj)
