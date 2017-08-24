@@ -40,3 +40,4 @@ For example, if you had a Ruby class implemented in `lib/my_nifty_class.rb`, you
 ```ruby
 require 'my_nifty_class'
 ```
+> Next, see [[SQL Trace Scripts]].
