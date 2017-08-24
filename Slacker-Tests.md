@@ -602,3 +602,5 @@ Slacker.configuration.expand_path('relative_path')
 ```
 
 This will expand the 'relative_path' to an absolute path based on the Slacker's project folder.
+
+> Next, see [[Helper Modules]].
