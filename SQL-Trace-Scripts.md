@@ -97,3 +97,5 @@ Since this is the exact script that Slacker executed against the database, runni
 It is important to note that in case of a failure, the SQL trace script contains the SQL sub-scripts up to the point of failure. This means that the results of the last statement in the script (prior to `rollback transaction`) is directly related to the failure.
 
 In our example, the failure is caused by the fact that the last select statement in the SQL trace script returns only one record, while we expected to see two.
+
+> Next, see [[Variable Interpolation]].
