@@ -37,15 +37,27 @@ If you are getting YAML-related errors after you modify database.yml, make sure 
 * __debug__ - Contains the [[SQL trace scripts]] generated as a result of a Slacker execution.  
 
 ### ODBC vs TDS
-Originally slacker connected to SQL Server using driver `ruby-odbc`. As of version 1.0.16, support was added for the more robust cross-platform TDS protocol via driver `tiny_tds`.
+Originally slacker connected to SQL Server using driver `ruby-odbc`.
+
+As of version 1.0.16, support was added for the more robust cross-platform TDS protocol via driver `tiny_tds`.
+
 If you plan on running Slacker on Linux, macOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
 
-##### ODBC Setup
+### UTF-8
+The ODBC driver used by Slacker encodes data in ASCII. There is a UTF-8 edition of the ODBC driver, however it does not return proper resultsets when executing more elaborate scripts which contain `DELETE` statements.
+
+If you plan on using non-ASCII characters in your tests, you should use `tiny_tds` which has proper support for UTF-8.
+
+**Note about CSV files:** Slacker expects CSV files to be encoded using UTF-8 encoding.
+
+### Driver Setup
+
+#### ODBC Setup
 * Make sure that named pipes are enabled for the SQL Server instance.
 * Set `driver` to `odbc`.
 * When targeting a named instance set `server` to the full instance name - for example `my-host\mssql2014`.
 
-##### TDS Setup
+#### TDS Setup
 * Make sure that TCP/IP protocol is enabled for the SQL Server instance.
 * Set `driver` to `tiny_tds`.
 * Set `server` to point at the host of SQL Server (not the full instance name).
