@@ -44,7 +44,7 @@ As of version 1.0.16, support was added for the more robust cross-platform TDS p
 If you plan on running Slacker on Linux, macOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
 
 ### UTF-8
-The ODBC driver used by Slacker encodes data in ASCII. There is a UTF-8 edition of the ODBC driver, however it does not return proper resultsets when executing more elaborate scripts which contain `DELETE` statements.
+The ODBC driver used by Slacker encodes data in ASCII. There is a UTF-8 edition of the ODBC driver, however, it does not return proper resultsets when executing scripts which combine `DELETE` and `SELECT` statements.
 
 If you plan on using non-ASCII characters in your tests, you should use `tiny_tds` which has proper support for UTF-8.
 
