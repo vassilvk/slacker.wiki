@@ -7,4 +7,4 @@
 * [[Helper Modules]]  
 * [[SQL Trace Scripts]]  
 * [[Variable Interpolation]]  
-* [[Date and Time Types]]  
+* [[Support for Date and Time Types]]  
