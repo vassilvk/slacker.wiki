@@ -5,7 +5,7 @@
 
 
 ## Windows
-* Download and install 64-bit Ruby 2.4.x + Devkit using [RubyInstaller](http://rubyinstaller.org/downloads/). <br/> **Note**: `tiny_tds` fails to install on Ruby 2.5.x - it is recommended to use a Ruby version earlier than 2.5 when running slacker on Windows.
+* Download and install 64-bit Ruby 2.4.x + Devkit using [RubyInstaller](http://rubyinstaller.org/downloads/). <br/> **Note**: `tiny_tds` fails to install on Ruby 2.5.x - it is recommended to use a Ruby version 2.4.x or earlier when running slacker on Windows.
 * Open up a PowerShell command prompt and run:
 
 ```powershell
