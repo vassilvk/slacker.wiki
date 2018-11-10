@@ -5,7 +5,7 @@
 
 
 ## Windows
-* Download and install 64-bit Ruby 2.4(or 5) + Devkit using [RubyInstaller](http://rubyinstaller.org/downloads/).
+* Download and install 64-bit Ruby 2.4/2.5 + Devkit using [RubyInstaller](http://rubyinstaller.org/downloads/).
 * Open up a PowerShell command prompt and run:
 
 ```powershell
