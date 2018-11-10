@@ -1,11 +1,11 @@
 ## Requirements
 
 * 64-bit Ruby 2.x on Windows, Linux or macOS.
-* SQL Server 2008 - 2016.
+* SQL Server 2008 - 2017.
 
 
 ## Windows
-* Download and install 64-bit Ruby 2.4.x + Devkit using [RubyInstaller](http://rubyinstaller.org/downloads/). <br/> **Note**: `tiny_tds` fails to install on Ruby 2.5.x - it is recommended to use a Ruby version 2.4.x or earlier when running slacker on Windows.
+* Download and install 64-bit Ruby 2.4.x + Devkit using [RubyInstaller](http://rubyinstaller.org/downloads/).
 * Open up a PowerShell command prompt and run:
 
 ```powershell
