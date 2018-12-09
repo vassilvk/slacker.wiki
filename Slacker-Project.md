@@ -37,11 +37,15 @@ If you are getting YAML-related errors after you modify database.yml, make sure 
 * __debug__ - Contains the [[SQL trace scripts]] generated as a result of a Slacker execution.  
 
 ### ODBC vs TDS
-Originally slacker connected to SQL Server using driver `ruby-odbc`.
+Originally Slacker connected to SQL Server using driver `ruby-odbc`.
 
 As of version 1.0.16, support was added for the more robust cross-platform TDS protocol via driver `tiny_tds`.
 
 If you plan on running Slacker on Linux, macOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
+
+### Azure SQL Databases
+When using `tiny_tds`, Slacker supports access to Azure SQL databases.
+To enable access to an Azure SQL database, edit `database.yml` and set `azure` to `true`.
 
 ### UTF-8
 The ODBC driver used by Slacker encodes data in ASCII. There is a UTF-8 edition of the ODBC driver, however, it does not return proper resultsets when executing scripts which combine `DELETE` and `SELECT` statements.
