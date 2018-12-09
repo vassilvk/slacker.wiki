@@ -43,7 +43,7 @@ As of version 1.0.16, support was added for the more robust cross-platform TDS p
 
 If you plan on running Slacker on Linux, macOS and Windows, it is highly recommended that you connect to SQL Server via TDS instead of ODBC.
 
-### Azure SQL Databases
+#### Azure SQL Databases
 When using `tiny_tds`, Slacker supports access to Azure SQL databases.
 To enable access to an Azure SQL database, edit `database.yml` and set `azure` to `true`.
 
